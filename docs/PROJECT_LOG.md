@@ -675,3 +675,117 @@ The hero artwork maintains its own clipping region instead of relying on the ent
 ### Next milestone
 
 Begin implementing the product browsing experience, starting with the category pages and reusable product listing components.
+
+## Development Entry 05 – Accessible Responsive Navigation
+
+**Date:** 11 December 2026
+
+**Milestone:** Responsive desktop and mobile navigation implementation completed and keyboard interactions verified.
+
+### Objective
+
+Replace the original responsive navigation structure with a more accessible navigation architecture that provides appropriate desktop and mobile experiences.
+
+The implementation introduces a native HTML `<dialog>` for mobile navigation and JavaScript to manage its application state and responsive behaviour.
+
+### Work completed
+
+#### 1. Navigation architecture
+
+- Separated desktop navigation from mobile navigation.
+- Introduced a native `<dialog>` element for the mobile navigation overlay.
+- Added a dedicated close button inside the dialog.
+- Added accessible names and navigation landmarks.
+- Added `aria-expanded` and `aria-controls` to the hamburger button.
+- Reused the existing category-card component styles for the mobile navigation cards through a modifier class.
+
+#### 2. JavaScript navigation behaviour
+
+Implemented `scripts/main.js` with the following responsibilities:
+
+- Manage the mobile navigation's open and closed state.
+- Open the native dialog using `showModal()`.
+- Close the dialog through the dedicated close button.
+- Synchronize `aria-expanded` and the hamburger button's accessible label with the navigation state.
+- Apply and remove scroll-lock classes on the document and body.
+- Listen for the native dialog `close` event to synchronize application state.
+- Detect transitions to the desktop breakpoint using `matchMedia()`.
+
+#### 3. Keyboard and focus management
+
+The implementation uses native dialog behaviour to manage modal interaction.
+
+- The close button receives initial focus when the dialog opens.
+- Keyboard focus remains within the modal while it is open.
+- Escape closes the dialog through native browser behaviour.
+- Focus returns to the hamburger button when the dialog closes normally.
+- When the viewport changes to desktop while the dialog is open, the dialog closes and focus moves to the corresponding desktop navigation link, or the first desktop link when no matching mobile link is focused.
+
+Visible keyboard focus indicators were implemented using the project's primary hover colour.
+
+#### 4. Responsive navigation styling
+
+- Desktop navigation remains visible at widths of 1024px and above.
+- Mobile navigation is displayed through the native dialog below the 90px header.
+- The dialog supports vertical scrolling and contains overscroll behaviour.
+- The hamburger control and close button use consistent focus styling.
+- Mobile navigation links use a visible 3px focus outline with the primary hover colour.
+
+### Technical decisions
+
+**Native dialog instead of a custom modal**
+
+The native `<dialog>` element was selected because the mobile navigation behaves as a modal overlay.
+
+Using `showModal()` provides browser-managed modal behaviour, including background inertness, Escape handling and focus containment.
+
+**Separate navigation landmarks**
+
+Desktop and mobile navigation use separate navigation elements. This keeps the navigation structure explicit rather than placing the mobile dialog inside the desktop navigation landmark.
+
+**Centralized state management**
+
+The `setMenuOpen()` function synchronizes JavaScript state, ARIA attributes and scroll-lock classes.
+
+The native dialog's `close` event is used to handle state cleanup regardless of how the dialog closes.
+
+**Responsive focus transfer**
+
+The desktop breakpoint handler ensures that closing the mobile navigation during a responsive transition does not leave keyboard focus on a hidden mobile control.
+
+### Testing and verification
+
+The following interactions were verified:
+
+- Opening the mobile navigation.
+- Initial focus on the close button.
+- Keyboard navigation through mobile category links.
+- Visible focus indicators on the hamburger, logo, cart, close button and mobile navigation links.
+- Closing the dialog using Escape.
+- Closing the dialog using the close button.
+- Focus restoration to the hamburger.
+- Correct `aria-expanded` and accessible-label updates.
+- Restoration of background scrolling.
+- Transition from mobile navigation to desktop navigation with appropriate focus placement.
+
+### Lessons learned
+
+- Native browser capabilities can eliminate the need to implement and maintain custom interaction logic.
+- A dialog's visual appearance and its accessibility behaviour are separate concerns.
+- Application state must remain synchronized with native browser events.
+- Responsive transitions can affect keyboard focus just as they affect visual layout.
+- Computed styles and forced pseudo-classes are useful when investigating missing keyboard focus indicators.
+- A matching CSS selector does not guarantee a valid declaration; custom property references must also be verified.
+- Accessibility testing should include actual keyboard interaction, not just visual inspection.
+
+### Outstanding work
+
+- Product category browsing pages.
+- Product detail pages.
+- Shopping cart functionality.
+- Checkout experience.
+- Broader accessibility and cross-browser testing.
+
+### Next milestone
+
+Begin implementing the product browsing experience, starting with the category pages and reusable product listing components.

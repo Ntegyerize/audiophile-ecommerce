@@ -1,4 +1,3 @@
-
 /* =========================================
    HOME TOP SECTION
    Header + Hero shared background
@@ -106,26 +105,26 @@
   }
 
   .home-top__artwork--tablet img {
-  /* Center the artwork immediately. */
-  left: calc(50% - 0.5px);
-  top: calc(50% + 78.5px);
+    /* Center the artwork immediately. */
+    left: calc(50% - 0.5px);
+    top: calc(50% + 78.5px);
 
-  /* Use the actual tablet reference dimensions. */
-  width: 768.215px;
-  height: 960px;
+    /* Use the actual tablet reference dimensions. */
+    width: 768.215px;
+    height: 960px;
 
-  transform: translate(-50%, -50%);
-  opacity: 0.5;
+    transform: translate(-50%, -50%);
+    opacity: 0.5;
 
-  /* Tablet mask retains its reference composition. */
-  mask-image: url("../../assets/hero-mask-tablet.svg");
-  mask-size: 768px 729px;
-  mask-position: 0.608px 37px;
+    /* Tablet mask retains its reference composition. */
+    mask-image: url("../../assets/hero-mask-tablet.svg");
+    mask-size: 768px 729px;
+    mask-position: 0.608px 37px;
 
-  -webkit-mask-image: url("../../assets/hero-mask-tablet.svg");
-  -webkit-mask-size: 768px 729px;
-  -webkit-mask-position: 0.608px 37px;
-}
+    -webkit-mask-image: url("../../assets/hero-mask-tablet.svg");
+    -webkit-mask-size: 768px 729px;
+    -webkit-mask-position: 0.608px 37px;
+  }
 
   /* Center hero content at the same breakpoint. */
   .home-hero__container {
@@ -147,9 +146,8 @@
     margin-bottom: 40px;
   }
 }
-/* Keep the header and main content above the artwork. */
 
-.site-header,
+/* Keep the header and main content above the artwork. */
 .home-top main {
   position: relative;
   z-index: 1;
@@ -251,12 +249,13 @@
   }
 
   .site-header::after {
-  width: min(689px, calc(100% - 78px));
+    width: min(1110px, calc(100% - 79px));
   }
 
   .home-hero {
     min-height: 639px;
   }
+
   .category-card__title {
     font-size: 15px;
     letter-spacing: 1.07px;
@@ -281,39 +280,40 @@
   }
 
   /* Fade out tablet and fade in mobile artwork. */
-.home-top__artwork--tablet {
-  opacity: 0;
-}
+  .home-top__artwork--tablet {
+    opacity: 0;
+  }
 
-.home-top__artwork--mobile {
-  opacity: 1;
-}
+  .home-top__artwork--mobile {
+    opacity: 1;
+  }
 
-/* Only crossfade between tablet and mobile artwork. */
-.home-top__artwork--tablet,
-.home-top__artwork--mobile {
-  transition: opacity 250ms ease-in-out;
-}
+  /* Only crossfade between tablet and mobile artwork. */
+  .home-top__artwork--tablet,
+  .home-top__artwork--mobile {
+    transition: opacity 250ms ease-in-out;
+  }
 
-/* Mobile composition. */
-.home-top__artwork--mobile img {
-  left: 50%;
-  top: calc(50% + 75.61px);
+  /* Mobile composition. */
+  .home-top__artwork--mobile img {
+    left: 50%;
+    top: calc(50% + 75.61px);
 
-  width: 154.027vw;
-  height: 192.533vw;
+    width: 154.027vw;
+    height: 192.533vw;
 
-  transform: translate(-50%, -50%);
-  opacity: 0.5;
+    transform: translate(-50%, -50%);
+    opacity: 0.5;
 
-  mask-image: url("../../assets/hero-mask-mobile.svg");
-  mask-size: 100vw 600px;
-  mask-position: 27.147vw -14.609px;
+    mask-image: url("../../assets/hero-mask-mobile.svg");
+    mask-size: 100vw 600px;
+    mask-position: 27.147vw -14.609px;
 
-  -webkit-mask-image: url("../../assets/hero-mask-mobile.svg");
-  -webkit-mask-size: 100vw 600px;
-  -webkit-mask-position: 27.147vw -14.609px;
-}
+    -webkit-mask-image: url("../../assets/hero-mask-mobile.svg");
+    -webkit-mask-size: 100vw 600px;
+    -webkit-mask-position: 27.147vw -14.609px;
+  }
+
   .home-hero {
     min-height: 510px;
   }
@@ -323,10 +323,11 @@
   }
 
   .home-hero__content {
-  width: 100%;
-  padding-top: clamp(102px, calc(118px - 2.6667vw), 108px);
-}
-.home-hero__eyebrow {
+    width: 100%;
+    padding-top: clamp(102px, calc(118px - 2.6667vw), 108px);
+  }
+
+  .home-hero__eyebrow {
     margin-bottom: 16px;
   }
 
@@ -334,14 +335,17 @@
     width: 100%;
     margin-bottom: 28px;
   }
+
   .site-header::after {
-  width: 100%;
-}
+    width: 100%;
+  }
+
   .category-card__title {
     font-size: 18px;
     letter-spacing: 1.29px;
   }
 }
+
 @media (prefers-reduced-motion: reduce) {
   .home-top__artwork {
     transition: none;
@@ -362,57 +366,48 @@
     left: 50%;
 
     /* Fluid vertical positioning. */
-    top: clamp(
-      -37px,
-      calc(63.31px - 13.06vw),
-      14.29px
-    );
+    top: clamp(-37px,
+        calc(63.31px - 13.06vw),
+        14.29px);
 
     /* Fluid image dimensions. */
-    width: clamp(
-      578.115px,
-      calc(48.41265vw + 396.406px),
-      768.215px
-    );
+    width: clamp(578.115px,
+        calc(48.41265vw + 396.406px),
+        768.215px);
 
-    height: clamp(
-      722.641px,
-      calc(60.44808vw + 495.759px),
-      960px
-    );
+    height: clamp(722.641px,
+        calc(60.44808vw + 495.759px),
+        960px);
 
     /* Centre the image with a small fluid correction. */
-    transform: translateX(
-      calc(-50% + 0.4777px - 0.1273vw)
-    );
+    transform: translateX(calc(-50% + 0.4777px - 0.1273vw));
 
-  /* Keep both masks aligned with the fluid image geometry. */
-  mask-position:
-    calc(198.36px - 25.7489vw)
-    calc(-63.854px + 13.132vw);
+    /* Keep both masks aligned with the fluid image geometry. */
+    mask-position:
+      calc(198.36px - 25.7489vw) calc(-63.854px + 13.132vw);
 
-  -webkit-mask-position:
-    calc(198.36px - 25.7489vw)
-    calc(-63.854px + 13.132vw);
-  mask-size: 100vw var(--home-top-fluid-height);
-  -webkit-mask-size: 100vw var(--home-top-fluid-height);
+    -webkit-mask-position:
+      calc(198.36px - 25.7489vw) calc(-63.854px + 13.132vw);
+    mask-size: 100vw var(--home-top-fluid-height);
+    -webkit-mask-size: 100vw var(--home-top-fluid-height);
   }
+
   /* Fluid height for the entire hero composition. */
-.home-top {
-  --home-top-fluid-height:
-    clamp(600px, calc(476.9084px + 32.8244vw), 729px);
+  .home-top {
+    --home-top-fluid-height:
+      clamp(600px, calc(476.9084px + 32.8244vw), 729px);
 
-  height: auto;
-  min-height: var(--home-top-fluid-height);
-}
+    height: auto;
+    min-height: var(--home-top-fluid-height);
+  }
 
-/* Make the clipping area follow the hero height. */
-.home-top__background {
-  height: var(--home-top-fluid-height);
-}
+  /* Make the clipping area follow the hero height. */
+  .home-top__background {
+    height: var(--home-top-fluid-height);
+  }
 
-/* Preserve the header's 90px height and scale the hero section. */
-.home-hero {
-  min-height: calc(var(--home-top-fluid-height) - 90px);
-}
+  /* Preserve the header's 90px height and scale the hero section. */
+  .home-hero {
+    min-height: calc(var(--home-top-fluid-height) - 90px);
+  }
 }

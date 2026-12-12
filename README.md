@@ -30,7 +30,7 @@ Figma is used as the source of truth for layout, composition, spacing, dimension
 
 ## Current Development Status
 
-**In progress — responsive homepage completed.**
+**In progress — Responsive homepage and accessible mobile navigation completed. Product browsing experience is the next milestone.**
 
 ### Completed milestones
 
@@ -47,14 +47,17 @@ Figma is used as the source of truth for layout, composition, spacing, dimension
 - Navigation and social-link hover interactions using the Audiophile brand accent.
 - Measurement-driven responsive testing against supplied Figma references.
 - Intermediate viewport debugging, including the narrow mobile layout at 360px.
+- Responsive desktop navigation and native mobile navigation dialog.
+- JavaScript-driven navigation state management and accessible ARIA state updates.
+- Keyboard navigation, visible focus indicators and native dialog focus management.
+- Responsive navigation transition with focus transfer to the desktop navigation.
 
 ### Still in progress
 
-- Mobile navigation interaction.
 - Product category browsing pages.
 - Product detail pages.
 - Shopping cart and checkout functionality.
-- Accessibility review and additional cross-browser testing.
+- Broader accessibility review and cross-browser testing.
 
 ## Architecture and Development Approach
 
@@ -79,7 +82,6 @@ The supplied design system remains authoritative for colors, typography and comp
 ## Project Structure
 
 ```text
-
 Audiophile-Project/
 │
 ├── assets/
@@ -91,6 +93,7 @@ Audiophile-Project/
 │   │
 │   ├── audiophile-logo.svg
 │   ├── icon-cart.svg
+│   ├── icon-hamburger.svg
 │   ├── icon-facebook.svg
 │   ├── icon-twitter.svg
 │   ├── icon-instagram.svg
@@ -118,6 +121,7 @@ Audiophile-Project/
 │   └── PROJECT_LOG.md
 │
 ├── scripts/
+│   └── main.js
 │
 ├── styles/
 │   │
