@@ -3,7 +3,7 @@
    BEST AUDIO GEAR SECTION
 ========================================= */
 
-.home-best-gear {
+.best-gear {
   padding-top: 200px;
   background-color: #FAFAFA;
 }
@@ -14,7 +14,7 @@
    Figma: 1110 × 588px
 ========================================= */
 
-.home-best-gear__container {
+.best-gear__container {
   display: grid;
 
   grid-template-columns:
@@ -39,7 +39,7 @@
    Dimensions: 445 × 295px
 ========================================= */
 
-.home-best-gear__content {
+.best-gear__content {
   grid-column: 1;
   grid-row: 1;
 
@@ -49,7 +49,7 @@
   align-self: center;
 }
 
-.home-best-gear__title {
+.best-gear__title {
   width: 100%;
   min-height: 88px;
   height: auto;
@@ -67,11 +67,11 @@
   text-transform: uppercase;
 }
 
-.home-best-gear__title span {
+.best-gear__title span {
   color: var(--color-primary);
 }
 
-.home-best-gear__description {
+.best-gear__description {
   width: 100%;
   min-height: 175px;
   height: auto;
@@ -93,7 +93,7 @@
    Dimensions: 540 × 588px
 ========================================= */
 
-.home-best-gear__picture {
+.best-gear__picture {
   display: block;
 
   grid-column: 2;
@@ -108,7 +108,7 @@
 }
 
 
-.home-best-gear__picture img {
+.best-gear__picture img {
   display: block;
 
   width: 100%;
@@ -120,7 +120,7 @@
   border-radius: 8px;
 }
 
-.home-best-gear {
+.best-gear {
   padding-bottom: 200px;
 }
 
@@ -130,13 +130,13 @@
    Figma: 689 × 633px
 ========================================= */
 
-@media (max-width: 1023.5px) {
+@media (width < 1024px) {
 
-  .home-best-gear {
+  .best-gear {
     padding-top: 96px;
   }
 
-  .home-best-gear__container {
+  .best-gear__container {
     display: flex;
     flex-direction: column;
 
@@ -150,7 +150,7 @@
 
   /* Image first */
 
-  .home-best-gear__picture {
+  .best-gear__picture {
   order: -1;
 
   flex: none;
@@ -161,7 +161,7 @@
 
   /* Text below image */
 
-  .home-best-gear__content {
+  .best-gear__content {
     flex: none;
 
     width: min(573px, 100%);
@@ -170,7 +170,7 @@
     align-self: center;
   }
 
-  .home-best-gear__title {
+  .best-gear__title {
     width: 100%;
     height: 88px;
     margin-bottom: 32px;
@@ -179,14 +179,14 @@
     letter-spacing: 1.43px;
   }
 
-  .home-best-gear__description {
+  .best-gear__description {
   width: 100%;
   height: 150px;
 }
-.home-best-gear__content {
+.best-gear__content {
   text-align: center;
 }
-.home-best-gear {
+.best-gear {
     padding-bottom: 96px;
 }
 }
@@ -197,30 +197,30 @@
    Figma: 327 × 698px
 ========================================= */
 
-@media (max-width: 599.5px) {
+@media (width < 600px) {
 
-  .home-best-gear {
+  .best-gear {
     padding-top: 120px;
   }
 
-  .home-best-gear__container {
+  .best-gear__container {
     width: calc(100% - 48px);
     height: 698px;
 
     gap: 40px;
   }
 
-  .home-best-gear__picture {
+  .best-gear__picture {
     width: 100%;
     height: 300px;
   }
 
-  .home-best-gear__content {
+  .best-gear__content {
     width: 100%;
     height: 358px;
   }
 
-  .home-best-gear__title {
+  .best-gear__title {
     width: 100%;
     height: 76px;
 
@@ -231,14 +231,14 @@
     letter-spacing: 1px;
   }
 
-  .home-best-gear__description {
+  .best-gear__description {
   width: 100%;
   height: 250px;
 
   font-size: 15px;
   line-height: 25px;
 }
-  .home-best-gear {
+  .best-gear {
     padding-bottom: 120px;
   }
 }

@@ -2,12 +2,12 @@
    HOME CATEGORY CARDS
 ========================================= */
 
-.home-categories {
+.category-navigation {
   padding-top: 120px;
   background-color: #FAFAFA;
 }
 
-.home-categories__container {
+.category-navigation__container {
   width: min(1110px, calc(100% - 78px));
   margin-inline: auto;
 }
@@ -201,9 +201,9 @@
    Figma reference: 768px
 ========================================= */
 
-@media (max-width: 1023px) {
+@media (width < 1024px) {
 
-  .home-categories {
+  .category-navigation {
     padding-top: 89px;
   }
 
@@ -229,12 +229,12 @@
    Figma reference: 375px
 ========================================= */
 
-@media (max-width: 599.5px) {
-  .home-categories {
+@media (width < 600px) {
+  .category-navigation {
     padding-top: 83px;
   }
 
-  .home-categories__container {
+  .category-navigation__container {
     width: calc(100% - 48px);
   }
 

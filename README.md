@@ -1,4 +1,4 @@
-# Audiophile - E-commerce Website
+# Audiophile — E-commerce Website
 
 A responsive e-commerce website for an audio equipment brand, built as a Frontend Mentor portfolio project.
 
@@ -6,7 +6,7 @@ A responsive e-commerce website for an audio equipment brand, built as a Fronten
 
 The goal of this project is to recreate the Audiophile e-commerce experience using the supplied Figma designs and design system.
 
-The project focuses on responsive frontend development, reusable UI components, accessibility, visual accuracy and interactive shopping functionality.
+The project focuses on responsive frontend development, reusable UI components, accessibility, visual accuracy, semantic HTML and interactive shopping functionality.
 
 ## Technologies
 
@@ -20,17 +20,17 @@ The project follows the supplied Audiophile Figma designs and design system.
 
 The design system governs:
 
-- Manrope typography
-- Brand colors and design tokens
-- Button variants and interaction states
-- Form elements
-- Responsive visual guidelines
+- Manrope typography.
+- Brand colors and design tokens.
+- Button variants and interaction states.
+- Form elements.
+- Responsive visual guidelines.
 
-Figma is used as the source of truth for layout, composition, spacing, dimensions and asset placement.
+Figma is the source of truth for layout, composition, spacing, dimensions and asset placement.
 
 ## Current Development Status
 
-**In progress — Responsive homepage and accessible mobile navigation completed. Product browsing experience is the next milestone.**
+**In development — Responsive homepage and the Headphones category page have been implemented and visually verified.**
 
 ### Completed milestones
 
@@ -44,17 +44,24 @@ Figma is used as the source of truth for layout, composition, spacing, dimension
 - YX1 Earphones section with responsive desktop, tablet and mobile compositions.
 - Best Audio Gear section with responsive imagery and text composition.
 - Responsive footer with desktop, tablet and mobile layouts.
-- Navigation and social-link hover interactions using the Audiophile brand accent.
-- Measurement-driven responsive testing against supplied Figma references.
-- Intermediate viewport debugging, including the narrow mobile layout at 360px.
-- Responsive desktop navigation and native mobile navigation dialog.
-- JavaScript-driven navigation state management and accessible ARIA state updates.
-- Keyboard navigation, visible focus indicators and native dialog focus management.
-- Responsive navigation transition with focus transfer to the desktop navigation.
+- Accessible responsive desktop and mobile navigation, including native dialog behaviour, keyboard interaction and focus management.
+- Completed Headphones category page, including:
+  - Responsive category-page banner.
+  - XX99 Mark II, XX99 Mark I and XX59 featured product sections.
+  - Alternating desktop product layouts.
+  - Product-specific image sizing and responsive content layouts.
+  - Shared category navigation.
+  - Shared Best Audio Gear section.
+  - Shared responsive footer.
+- Reused shared components across the homepage and Headphones category page instead of maintaining separate copies.
+- Measurement-driven responsive testing against supplied Figma references at 375px, 768px and 1440px.
+- Intermediate viewport debugging and fractional viewport-width testing.
+- Keyboard focus indicators and navigation interaction states.
 
 ### Still in progress
 
-- Product category browsing pages.
+- Speakers category page.
+- Earphones category page.
 - Product detail pages.
 - Shopping cart and checkout functionality.
 - Broader accessibility review and cross-browser testing.
@@ -63,21 +70,53 @@ Figma is used as the source of truth for layout, composition, spacing, dimension
 
 The project uses a modular stylesheet structure:
 
-- `global.css` - global styles, reset and design tokens.
-- `styles/components/` - reusable interface components and homepage sections.
-- `styles/pages/` - page-specific composition and layout.
+- `global.css` — global styles, reset and design tokens.
+- `styles/components/` — reusable interface components and component-level styles.
+- `styles/pages/` — page-specific composition and layout.
 
-Responsive implementation follows a measurement-driven process:
+### Reusable components
+
+Shared components are implemented once and reused across pages where appropriate.
+
+Examples include:
+
+- Site header and navigation.
+- Buttons.
+- Category navigation cards.
+- Featured product sections.
+- Best Audio Gear section.
+- Footer.
+
+Product variations use modifier classes where their layouts or image dimensions differ, rather than duplicating entire component stylesheets.
+
+### Responsive implementation
+
+The main Figma reference viewports are:
+
+| Reference | Viewport |
+|---|---:|
+| Mobile | 375px |
+| Tablet | 768px |
+| Desktop | 1440px |
+
+These are design reference widths, not prescribed CSS breakpoints. Responsive breakpoints are selected according to the available space and the requirements of each component.
+
+The development workflow is measurement-driven:
 
 1. Inspect the relevant Figma frame and component layers.
 2. Record actual dimensions and positions.
-3. Convert parent-relative and page-relative coordinates into CSS positioning.
-4. Implement desktop, tablet and mobile compositions.
+3. Convert parent-relative and page-relative coordinates into CSS geometry.
+4. Implement the required responsive compositions.
 5. Verify browser geometry using `getBoundingClientRect()`.
 6. Inspect computed styles and visual output at reference and intermediate widths.
 7. Introduce fluid CSS interpolation where the design measurements support it.
 
 The supplied design system remains authoritative for colors, typography and component states.
+
+### Documentation
+
+- `docs/PROJECT_LOG.md` — development milestones, technical decisions, measurements, debugging discoveries and lessons learned.
+- `docs/DESIGN_SYSTEM.md` — visual specification, colors, typography, buttons, form elements and implementation rules.
 
 ## Project Structure
 
@@ -86,11 +125,6 @@ Audiophile-Project/
 │
 ├── assets/
 │   ├── figma-source/
-│   │   ├── raw-02.png
-│   │   ├── raw-05.png
-│   │   ├── raw-07.png
-│   │   └── ...
-│   │
 │   ├── audiophile-logo.svg
 │   ├── icon-cart.svg
 │   ├── icon-hamburger.svg
@@ -114,7 +148,11 @@ Audiophile-Project/
 │   │
 │   ├── best-gear-image-desktop.svg
 │   ├── best-gear-image-tablet.svg
-│   └── best-gear-image-mobile.svg
+│   ├── best-gear-image-mobile.svg
+│   │
+│   ├── xx99-mark-two-headphones.svg
+│   ├── xx99-mark-one-headphones.svg
+│   └── xx59-headphones.svg
 │
 ├── docs/
 │   ├── DESIGN_SYSTEM.md
@@ -124,11 +162,12 @@ Audiophile-Project/
 │   └── main.js
 │
 ├── styles/
-│   │
 │   ├── components/
 │   │   ├── buttons.css
 │   │   ├── header.css
 │   │   ├── category-cards.css
+│   │   ├── category-page-banner.css
+│   │   ├── category-product.css
 │   │   ├── featured-zx9.css
 │   │   ├── featured-zx7.css
 │   │   ├── featured-yx1.css
@@ -140,6 +179,7 @@ Audiophile-Project/
 │   │
 │   └── global.css
 │
+├── headphones.html
 ├── index.html
 └── README.md
 ```
@@ -147,13 +187,10 @@ Audiophile-Project/
 ## Running Locally
 
 Clone the repository and open `index.html` in a browser, or use the VS Code Live Server extension.
-
 ## Documentation
 
 Development decisions, measurements and lessons learned are recorded in [`docs/PROJECT_LOG.md`](docs/PROJECT_LOG.md).
 
 The visual specification is maintained in [`docs/DESIGN_SYSTEM.md`](docs/DESIGN_SYSTEM.md).
-
 ## Author
-
 Developed as a frontend development portfolio project.

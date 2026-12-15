@@ -196,7 +196,7 @@
    REFERENCE: 768px
 ========================================= */
 
-@media (max-width: 1023px) {
+@media (width < 1024px) {
 
   /* Fluid section spacing:
      52px at 375px → 94px at 768px. */
@@ -297,7 +297,7 @@
    REFERENCE: 375px
 ========================================= */
 
-@media (max-width: 599.5px) {
+@media (width < 600px) {
 
   .home-featured__panel {
     width: calc(100% - 48px);

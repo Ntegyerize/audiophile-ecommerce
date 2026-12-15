@@ -786,6 +786,236 @@ The following interactions were verified:
 - Checkout experience.
 - Broader accessibility and cross-browser testing.
 
-### Next milestone
+---
 
-Begin implementing the product browsing experience, starting with the category pages and reusable product listing components.
+## Development Entry 06 — Responsive Headphones Category Page
+
+**Date:** 15 December 2026
+
+**Milestone:** Headphones category page completed, visually tested and approved across mobile, tablet and desktop reference viewports.
+
+### Objective
+
+Implement the Audiophile Headphones category page using the supplied Figma designs, while reusing the existing site components and maintaining the modular CSS architecture.
+
+The page includes the shared site header, category banner, three featured headphone products, category navigation, Best Audio Gear section and footer.
+
+### Work completed
+
+#### 1. Category page banner
+
+Implemented a dedicated `category-page-banner.css` component stylesheet.
+
+The banner reuses the existing site header and maintains the dark background and centered page title.
+
+The combined header and banner dimensions were verified against Figma:
+
+| Reference | Combined height |
+|---|---:|
+| Desktop — 1440px | 336px |
+| Tablet — 768px | 336px |
+| Mobile — 375px | 192px |
+
+The typography changes between mobile and larger reference layouts in accordance with the supplied design.
+
+#### 2. Reusable featured product component
+
+Created a reusable `.category-product` component in `category-product.css`.
+
+The component supports:
+- Product image cards.
+- Eyebrow labels where required.
+- Product headlines.
+- Product descriptions.
+- Shared CTA button styling.
+- Alternating desktop layouts.
+- Product-specific image dimensions.
+- Responsive mobile, tablet and desktop compositions.
+
+Product variations are handled with modifier classes rather than separate copies of the same component structure.
+
+#### 3. XX99 Mark II Headphones
+
+Implemented the first featured product using the supplied SVG asset.
+
+The desktop composition places the image on the left and content on the right. Tablet and mobile use a vertically stacked layout.
+
+Verified section dimensions:
+
+| Reference | Section dimensions |
+|---|---:|
+| Desktop | 1110 × 560px |
+| Tablet | 689 × 706px |
+| Mobile | 327 × 724px |
+
+Product image dimensions:
+
+| Reference | Image dimensions |
+|---|---:|
+| Desktop | 349.24 × 386px |
+| Tablet | 220 × 243px |
+| Mobile | 220 × 243px |
+
+The content includes the NEW PRODUCT eyebrow, two-line headline, product description and shared See Product button.
+
+#### 4. XX99 Mark I Headphones
+
+Implemented the second product with the same underlying component structure.
+
+The desktop composition is reversed: content on the left and image on the right. Mobile and tablet retain the image-above-content arrangement.
+
+A product-specific modifier controls the reversed desktop layout and the absence of the eyebrow.
+
+Verified section dimensions:
+
+| Reference | Section dimensions |
+|---|---:|
+| Desktop | 1110 × 560px |
+| Tablet | 689 × 671px |
+| Mobile | 327 × 681px |
+
+Product image dimensions:
+
+| Reference | Image dimensions |
+|---|---:|
+| Desktop | 296 × 385px |
+| Tablet | 220 × 243px |
+| Mobile | 172.89 × 225px |
+
+The tablet content frame is 572 × 267px, while the desktop content frame is 445 × 308px.
+
+#### 5. XX59 Headphones
+
+Implemented the third product using the same reusable component.
+
+The desktop layout returns to the default arrangement, with the image on the left and content on the right.
+
+The headline is intentionally split into two lines, with XX59 on the first line and Headphones on the second.
+
+Verified section dimensions:
+
+| Reference | Section dimensions |
+|---|---:|
+| Desktop | 1110 × 560px |
+| Tablet | 689 × 671px |
+| Mobile | 327 × 681px |
+
+Product image dimensions:
+
+| Reference | Image dimensions |
+|---|---:|
+| Desktop | 372.98 × 389px |
+| Tablet | 215.74 × 225px |
+| Mobile | 215.74 × 225px |
+
+The desktop image card uses its product-specific vertical image alignment rather than inheriting the Mark II image offset.
+
+#### 6. Shared category navigation
+
+Reused the existing homepage category navigation component.
+
+Renamed the homepage-specific outer wrapper classes to make the component reusable:
+
+- `.home-categories` became `.category-navigation`.
+- `.home-categories__container` became `.category-navigation__container`.
+
+The existing category grid and individual category-card classes were retained.
+
+The component continues to provide the Headphones, Speakers and Earphones navigation cards and their corresponding destinations.
+
+No separate category-card stylesheet or duplicate implementation was introduced for the Headphones page.
+
+#### 7. Shared Best Audio Gear section
+
+Reused the existing Best Audio Gear component.
+
+Renamed the homepage-specific class prefix:
+
+- `.home-best-gear` became `.best-gear`.
+- `.home-best-gear__container` became `.best-gear__container`.
+- `.home-best-gear__content` became `.best-gear__content`.
+- `.home-best-gear__title` became `.best-gear__title`.
+- `.home-best-gear__description` became `.best-gear__description`.
+- `.home-best-gear__picture` became `.best-gear__picture`.
+
+The existing responsive layout, typography and desktop, tablet and mobile image assets were reused.
+
+#### 8. Shared footer
+
+Reused the existing semantic footer markup and `footer.css` stylesheet.
+
+The footer maintains its existing desktop, tablet and mobile arrangements.
+
+The footer navigation destinations were updated to point to the actual Home, Headphones, Speakers and Earphones category pages, with Headphones marked as the current page.
+
+### Responsive testing and verification
+
+The page was visually inspected and approved at all three supplied Figma reference widths:
+
+| Viewport | Reference |
+|---:|---|
+| 1440px | Desktop |
+| 768px | Tablet |
+| 375px | Mobile |
+
+Product section positions were also compared with the supplied Figma page coordinates.
+
+| Product | Desktop Y | Tablet Y | Mobile Y |
+|---|---:|---:|---:|
+| XX99 Mark II | 496px | 456px | 256px |
+| XX99 Mark I | 1216px | 1282px | 1100px |
+| XX59 | 1936px | 2073px | 1901px |
+
+Browser geometry was inspected using `getBoundingClientRect()` and computed styles. Visual inspection was used alongside numerical measurements to evaluate image composition, text wrapping and overall layout fidelity.
+
+### Technical decisions
+
+**Component reuse**
+
+Existing homepage components were reused instead of creating separate copies for the category page.
+
+**Modifier-based product variations**
+
+The product component uses modifiers for layout and product-specific image requirements. Shared typography, buttons and content structure remain centralized.
+
+**Image sizing**
+
+Product images use their individual Figma dimensions. Identical image-card dimensions do not imply identical product artwork dimensions.
+
+**Responsive layout**
+
+The featured product sections use Flexbox to switch between stacked mobile/tablet layouts and alternating desktop layouts.
+
+**Shared design authority**
+
+The supplied design system continues to govern colors, typography and component states. Figma remains authoritative for composition, dimensions, spacing and image placement.
+
+### Important debugging discoveries
+
+- More specific product modifier selectors can override general component rules at larger breakpoints. Explicit responsive overrides are required when a product-specific property changes between mobile, tablet and desktop.
+- The absence of an eyebrow changes the required content-frame height and spacing. It should not be handled by retaining unused space from a different product variation.
+- SVG intrinsic dimensions and Figma display dimensions can differ. The rendered dimensions must be inspected and matched to the design rather than assumed from the SVG viewBox.
+- Reversing the desktop product layout does not require changing the mobile and tablet markup order.
+- Shared components should use generic class names rather than names tied to the page where they were originally implemented.
+- A shared stylesheet should be loaded by every page that uses its component.
+- Visual approval should follow both browser measurement checks and inspection of the actual rendered page.
+
+### Lessons learned
+
+- Reuse reduces duplicated CSS and makes future pages easier to maintain.
+- Product-specific differences belong in explicit modifiers rather than duplicated component structures.
+- Responsive overrides must account for selector specificity.
+- The intrinsic size of an asset is not automatically its correct displayed size.
+- A consistent design system does not mean every product image has identical dimensions.
+- Documentation should record actual implementation decisions and verified measurements so future work can build on them.
+
+### Outstanding work
+
+- Speakers category page.
+- Earphones category page.
+- Product detail pages.
+- Shopping cart and checkout functionality.
+- Broader accessibility and cross-browser review.
+
+### Next milestone
+Implement the Speakers and Earphones category pages, continuing to reuse the established site components and responsive product-listing architecture.

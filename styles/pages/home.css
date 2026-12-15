@@ -234,7 +234,7 @@
    Figma reference: 768px
 ========================================= */
 
-@media (max-width: 1023px) {
+@media (width < 1024px) {
 
   .home-top {
     min-height: 729px;
@@ -247,11 +247,11 @@
   .home-top__background {
     height: 729px;
   }
-
+  /*
   .site-header::after {
     width: min(1110px, calc(100% - 79px));
   }
-
+  */
   .home-hero {
     min-height: 639px;
   }
@@ -268,7 +268,7 @@
    Figma reference: 375px
 ========================================= */
 
-@media (max-width: 599px) {
+@media (width < 600px) {
 
   .home-top {
     height: 600px;
@@ -335,11 +335,11 @@
     width: 100%;
     margin-bottom: 28px;
   }
-
+/*
   .site-header::after {
     width: 100%;
   }
-
+*/
   .category-card__title {
     font-size: 18px;
     letter-spacing: 1.29px;
@@ -404,10 +404,5 @@
   /* Make the clipping area follow the hero height. */
   .home-top__background {
     height: var(--home-top-fluid-height);
-  }
-
-  /* Preserve the header's 90px height and scale the hero section. */
-  .home-hero {
-    min-height: calc(var(--home-top-fluid-height) - 90px);
   }
 }

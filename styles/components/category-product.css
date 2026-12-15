@@ -1,0 +1,384 @@
+/* =========================================
+   CATEGORY PRODUCT
+========================================= */
+
+.category-product {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+
+  width: min(327px, calc(100% - 48px));
+  min-height: 724px;
+
+  margin: 64px auto 0;
+}
+
+/* =========================================
+   PRODUCT IMAGE CARD
+========================================= */
+
+.category-product__image-card {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+
+  width: 100%;
+  height: 352px;
+  flex-shrink: 0;
+
+  padding-top: 41px;
+
+  border-radius: 8px;
+  background-color: #F1F1F1;
+}
+
+.category-product__image {
+  display: block;
+  flex-shrink: 0;
+
+  width: 220px;
+  height: 243px;
+
+  object-fit: contain;
+}
+
+/* =========================================
+   PRODUCT CONTENT
+========================================= */
+
+.category-product__content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+
+  width: 100%;
+  min-height: 340px;
+
+  text-align: center;
+}
+
+.category-product__eyebrow {
+  width: 199px;
+  height: 19px;
+  flex-shrink: 0;
+  margin: 0;
+
+  color: var(--color-primary);
+
+  font-family: var(--font-primary);
+  font-size: 14px;
+  font-weight: var(--font-regular);
+  line-height: normal;
+  letter-spacing: 10px;
+
+  text-align: center;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.category-product__title {
+  width: 100%;
+  min-height: 76px;
+  margin: 0;
+
+  color: var(--color-dark);
+
+  font-family: var(--font-primary);
+  font-size: 28px;
+  font-weight: var(--font-bold);
+  line-height: 38px;
+  letter-spacing: 1px;
+
+  text-transform: uppercase;
+  text-align: center;
+}
+
+.category-product__title span {
+  display: block;
+}
+
+.category-product__description {
+  width: 100%;
+  margin: 0;
+
+  color: rgb(0 0 0 / 50%);
+
+  font-family: var(--font-primary);
+  font-size: 15px;
+  font-weight: var(--font-medium);
+  line-height: 25px;
+  letter-spacing: 0;
+}
+
+.category-product__content .button {
+  flex-shrink: 0;
+}
+
+/* =========================================
+   PRODUCT VARIATIONS — MOBILE
+========================================= */
+
+/* Second product: XX99 Mark I */
+
+.category-product--mark-one {
+  min-height: 681px;
+  margin-top: 120px;
+}
+
+.category-product--mark-one .category-product__image {
+  width: 172.89px;
+  height: 225px;
+}
+
+.category-product--mark-one .category-product__content {
+  min-height: 297px;
+}
+
+.category-product--mark-one .category-product__title {
+  height: 76px;
+  min-height: 76px;
+}
+
+.category-product--mark-one .category-product__description {
+  height: 125px;
+}
+
+/* =========================================
+   XX59 PRODUCT VARIATION
+========================================= */
+
+.category-product--xx59 {
+  margin-top: 120px;
+}
+
+.category-product--xx59 .category-product__image {
+  width: 215.74px;
+  height: 225px;
+}
+
+/* =========================================
+   XX59 PRODUCT — MOBILE
+========================================= */
+
+.category-product--xx59 {
+  min-height: 681px;
+  margin-top: 120px;
+}
+
+.category-product--xx59 .category-product__image {
+  width: 215.74px;
+  height: 225px;
+}
+
+.category-product--xx59 .category-product__content {
+  min-height: 297px;
+}
+
+.category-product--xx59 .category-product__title {
+  height: 76px;
+  min-height: 76px;
+}
+
+.category-product--xx59 .category-product__description {
+  height: 125px;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (width >= 600px) and (width < 1024px) {
+
+  .category-product {
+    align-items: center;
+    gap: 52px;
+
+    width: min(689px, calc(100% - 48px));
+    min-height: 706px;
+
+    margin-top: 120px;
+  }
+
+  .category-product__image-card {
+    width: 100%;
+  }
+
+  .category-product__content {
+    gap: 0;
+
+    width: min(572px, 100%);
+    min-height: 302px;
+  }
+
+  .category-product__eyebrow {
+    margin-bottom: 16px;
+  }
+
+  .category-product__title {
+    height: 88px;
+    min-height: 88px;
+    margin-bottom: 32px;
+
+    font-size: 40px;
+    line-height: 44px;
+    letter-spacing: 1.43px;
+  }
+
+  .category-product__description {
+    margin-bottom: 24px;
+  }
+
+  /* Second product: XX99 Mark I */
+
+  .category-product--mark-one {
+    min-height: 671px;
+  }
+
+  .category-product--mark-one .category-product__content {
+    min-height: 267px;
+  }
+
+  .category-product--mark-one .category-product__description {
+    height: 75px;
+  }
+
+  /* =========================================
+   XX59 PRODUCT — TABLET
+========================================= */
+
+.category-product--xx59 {
+  min-height: 671px;
+}
+
+.category-product--xx59 .category-product__image {
+  width: 215.74px;
+  height: 225px;
+}
+
+.category-product--xx59 .category-product__content {
+  min-height: 267px;
+}
+
+.category-product--xx59 .category-product__description {
+  height: 75px;
+}
+}
+
+/* =========================================
+   DESKTOP
+========================================= */
+
+@media (width >= 1024px) {
+
+  .category-product {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: clamp(48px, 8.68vw, 125px);
+
+    width: min(1110px, calc(100% - 48px));
+    height: 560px;
+    min-height: 0;
+
+    margin-top: 160px;
+  }
+
+  /* Product image card */
+
+  .category-product__image-card {
+    flex: 0 1 540px;
+    width: 540px;
+    height: 560px;
+
+    padding-top: 65.5px;
+  }
+
+  .category-product__image {
+    width: 349.24px;
+    height: 386px;
+  }
+
+  /* Product information */
+
+  .category-product__content {
+    flex: 0 1 445px;
+
+    width: 445px;
+    height: 343px;
+    min-height: 0;
+
+    align-items: flex-start;
+    gap: 0;
+
+    text-align: left;
+  }
+
+  .category-product__eyebrow {
+    margin-bottom: 16px;
+    text-align: left;
+  }
+
+  .category-product__title {
+    width: 100%;
+    height: 88px;
+    min-height: 88px;
+    margin-bottom: 32px;
+
+    font-size: 40px;
+    line-height: 44px;
+    letter-spacing: 1.43px;
+
+    text-align: left;
+  }
+
+  .category-product__description {
+    width: 100%;
+    height: 100px;
+    margin-bottom: 40px;
+  }
+
+  /* Second product: XX99 Mark I */
+
+  .category-product--reverse {
+    flex-direction: row-reverse;
+  }
+
+  .category-product--mark-one {
+    min-height: 0;
+    margin-top: 160px;
+  }
+
+  .category-product--mark-one .category-product__content {
+    height: 308px;
+    min-height: 308px;
+  }
+
+  .category-product--reverse .category-product__image {
+    width: 296px;
+    height: 385px;
+  }
+
+  .category-product--xx59 .category-product__image {
+    width: 372.98px;
+    height: 389px;
+}
+
+/* =========================================
+   XX59 PRODUCT — DESKTOP
+========================================= */
+
+.category-product--xx59 .category-product__image-card {
+  padding-top: 83px;
+}
+
+.category-product--xx59 .category-product__image {
+  width: 372.98px;
+  height: 389px;
+}
+
+.category-product--xx59 .category-product__content {
+  height: 308px;
+  min-height: 308px;
+}
+}

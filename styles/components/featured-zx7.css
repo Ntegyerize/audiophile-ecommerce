@@ -141,7 +141,7 @@
    Content: 62px, 101px
 ========================================= */
 
-@media (max-width: 1023px) {
+@media (width < 1024px) {
 
   .home-zx7 {
     --zx7-section-gap:
@@ -180,7 +180,7 @@
    Content: 24px, 101px
 ========================================= */
 
-@media (max-width: 599.5px) {
+@media (width < 600px) {
 
   .home-zx7__panel {
     width: calc(100% - 48px);
@@ -206,7 +206,7 @@
   }
 }
 
-@media (min-width: 600px) and (max-width: 1023px) {
+@media (width >= 600px) and (width < 1024px) {
   .home-zx7__panel {
     width: min(689px, calc(100% - 78px));
 

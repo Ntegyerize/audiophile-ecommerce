@@ -237,7 +237,7 @@
    TABLET
    Figma reference: 768px viewport
 ========================================= */
-@media (max-width: 1023px) {
+@media (width < 1024px) {
 
   .site-header {
     height: 90px;
@@ -300,34 +300,26 @@
     border-radius: 2px;
   }
 
+  .site-header::after {
+  width: min(1110px, calc(100% - 79px));
+  }
+
 }
 
 /* =========================================
    MOBILE
    Figma reference: 375px viewport
 ========================================= */
-@media (max-width: 599px) {
+@media (width < 600px) {
 
   /* Mobile content frame: 327 × 25px. */
-  .site-header__container {
-    width: calc(100% - 48px);
+  .site-header::after {
+    width: 100%;
   }
-
   /* Center the 143px logo inside the 327px frame. */
   .site-header__logo {
     left: 50%;
     top: 0;
     transform: translateX(-50%);
   }
-
-  .site-header::after {
-    width: calc(100% - 48px);
-  }
-}
-/* =========================================
-   TEMPORARY TESTING STYLE
-========================================= */
-/* Remove this padding when finished testing page scrolling. */
-body {
-  padding-bottom: 1000px;
 }
