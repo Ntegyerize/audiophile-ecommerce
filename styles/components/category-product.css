@@ -43,6 +43,24 @@
 }
 
 /* =========================================
+   ZX9 SPEAKER — MOBILE / TABLET
+========================================= */
+
+.category-product--zx9 .category-product__image {
+  width: 202.2px;
+  height: 243px;
+}
+
+/* =========================================
+   ZX7 SPEAKER — MOBILE / TABLET
+========================================= */
+
+.category-product--zx7 .category-product__image {
+  width: 169.17px;
+  height: 243px;
+}
+
+/* =========================================
    PRODUCT CONTENT
 ========================================= */
 
@@ -185,6 +203,19 @@
 }
 
 /* =========================================
+   PRODUCTS WITHOUT EYEBROW — MOBILE
+========================================= */
+
+.category-product--without-eyebrow {
+  min-height: 681px;
+  margin-top: 120px;
+}
+
+.category-product--without-eyebrow .category-product__content {
+  min-height: 297px;
+}
+
+/* =========================================
    TABLET
 ========================================= */
 
@@ -262,6 +293,16 @@
 
 .category-product--xx59 .category-product__description {
   height: 75px;
+}
+
+/* No-eyebrow products — tablet dimensions */
+
+.category-product--without-eyebrow {
+  min-height: 671px;
+}
+
+.category-product--without-eyebrow .category-product__content {
+  min-height: 267px;
 }
 }
 
@@ -380,5 +421,40 @@
 .category-product--xx59 .category-product__content {
   height: 308px;
   min-height: 308px;
+}
+
+/* =========================================
+   ZX9 SPEAKER — DESKTOP
+========================================= */
+
+.category-product--zx9 .category-product__image-card {
+  padding-top: 96.5px;
+}
+
+.category-product--zx9 .category-product__image {
+  width: 291.24px;
+  height: 350px;
+}
+
+/* =========================================
+   ZX7 SPEAKER — DESKTOP
+========================================= */
+
+.category-product--zx7 .category-product__image-card {
+  padding-top: 80px;
+}
+
+.category-product--zx7 .category-product__image {
+  width: 268.02px;
+  height: 385px;
+}
+
+/* ZX7: match the Figma content position */
+.category-product--zx7 .category-product__content {
+  height: 308px;
+  min-height: 308px;
+
+  align-self: flex-start;
+  margin-top: 144px;
 }
 }

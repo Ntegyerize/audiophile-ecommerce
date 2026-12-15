@@ -30,7 +30,7 @@ Figma is the source of truth for layout, composition, spacing, dimensions and as
 
 ## Current Development Status
 
-**In development — Responsive homepage and the Headphones category page have been implemented and visually verified.**
+**In development — Responsive homepage, Headphones and Speakers category pages have been implemented and visually verified.**
 
 ### Completed milestones
 
@@ -53,14 +53,21 @@ Figma is the source of truth for layout, composition, spacing, dimensions and as
   - Shared category navigation.
   - Shared Best Audio Gear section.
   - Shared responsive footer.
-- Reused shared components across the homepage and Headphones category page instead of maintaining separate copies.
+- Completed Speakers category page, including:
+  - Responsive category-page banner.
+  - ZX9 and ZX7 product sections.
+  - Alternating desktop product layouts.
+  - Product-specific image sizing and responsive content layouts.
+  - Shared category navigation.
+  - Shared Best Audio Gear section.
+  - Shared responsive footer.
+- Reused shared components across the homepage, Headphones and Speakers category pages instead of maintaining separate copies.
 - Measurement-driven responsive testing against supplied Figma references at 375px, 768px and 1440px.
 - Intermediate viewport debugging and fractional viewport-width testing.
 - Keyboard focus indicators and navigation interaction states.
 
 ### Still in progress
 
-- Speakers category page.
 - Earphones category page.
 - Product detail pages.
 - Shopping cart and checkout functionality.
@@ -152,7 +159,9 @@ Audiophile-Project/
 │   │
 │   ├── xx99-mark-two-headphones.svg
 │   ├── xx99-mark-one-headphones.svg
-│   └── xx59-headphones.svg
+│   ├── xx59-headphones.svg
+│   ├── zx9-speaker.svg
+│   └── zx7-speaker.svg
 │
 ├── docs/
 │   ├── DESIGN_SYSTEM.md
@@ -181,6 +190,7 @@ Audiophile-Project/
 │
 ├── headphones.html
 ├── index.html
+├── speakers.html
 └── README.md
 ```
 

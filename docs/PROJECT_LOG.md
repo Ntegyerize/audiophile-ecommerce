@@ -1017,5 +1017,190 @@ The supplied design system continues to govern colors, typography and component 
 - Shopping cart and checkout functionality.
 - Broader accessibility and cross-browser review.
 
+---
+
+## Development Entry 07 – Responsive Speakers Category Page
+
+**Date:** 15 December 2026
+
+### Objective
+
+Implement the Speakers category page using the supplied Figma designs while reusing the responsive category-page architecture established during the Headphones implementation.
+
+The page features two products:
+
+- ZX9 Speaker.
+- ZX7 Speaker.
+
+The implementation retains the shared site header, navigation, category navigation, Best Audio Gear section and footer.
+
+### Work completed
+
+#### 1. Speakers category page structure
+
+Created `speakers.html` using the established category-page structure.
+
+Implemented the responsive category-page banner with the title `Speakers`.
+
+Added the two product sections:
+
+- ZX9 Speaker, including its new-product eyebrow.
+- ZX7 Speaker, without a new-product eyebrow.
+
+Removed the unused third product section inherited from the Headphones page template.
+
+Updated the page navigation to identify Speakers as the current page in:
+
+- Desktop navigation.
+- Mobile navigation.
+- Footer navigation.
+
+The category navigation cards remain normal shopping links rather than being marked as the current page.
+
+#### 2. ZX9 Speaker product section
+
+Implemented the ZX9 product section using:
+
+- `assets/zx9-speaker.svg`
+- `.category-product`
+- `.category-product--zx9`
+
+The section includes the product image, new-product eyebrow, two-line product heading, description and See Product link.
+
+The image uses product-specific responsive dimensions rather than relying on the SVG's intrinsic dimensions at every viewport.
+
+#### 3. ZX7 Speaker product section
+
+Implemented the ZX7 product section using:
+
+- `assets/zx7-speaker.svg`
+- `.category-product`
+- `.category-product--reverse`
+- `.category-product--without-eyebrow`
+- `.category-product--zx7`
+
+The reverse modifier creates the alternating desktop arrangement while preserving the normal stacked image-and-content order on mobile and tablet.
+
+The shared no-eyebrow modifier handles the different content-frame heights and vertical spacing required by products without an eyebrow.
+
+#### 4. Shared components
+
+Reused existing components rather than creating new page-specific copies:
+
+- Site header and responsive navigation.
+- Category-page banner.
+- Category product component and stylesheet.
+- Category navigation.
+- Best Audio Gear section.
+- Footer.
+
+The shared category-product stylesheet continues to handle common product structure, typography, image cards, buttons and responsive layouts.
+
+Product-specific differences remain isolated through modifier classes.
+
+### Responsive testing and verification
+
+The Speakers page was visually inspected and approved at all three Figma reference viewport widths.
+
+| Viewport | Reference | Result |
+|---:|---|---|
+| 375px | Mobile | Approved |
+| 768px | Tablet | Approved |
+| 1440px | Desktop | Approved |
+
+Product section positions were compared against the supplied Figma page coordinates.
+
+| Product | Desktop Y | Tablet Y | Mobile Y |
+|---|---:|---:|---:|
+| ZX9 Speaker | 496px | 456px | 256px |
+| ZX7 Speaker | 1216px | 1282px | 1100px |
+
+#### ZX9 image dimensions
+
+| Viewport | Displayed image dimensions |
+|---|---:|
+| Mobile | 202.2 × 243px |
+| Tablet | 202.2 × 243px |
+| Desktop | 291.24 × 350px |
+
+#### ZX7 image dimensions
+
+| Viewport | Displayed image dimensions |
+|---|---:|
+| Mobile | 169.17 × 243px |
+| Tablet | 169.17 × 243px |
+| Desktop | 268.02 × 385px |
+
+Browser geometry was checked using `getBoundingClientRect()` and computed styles. The measurements were compared with Figma positions and dimensions, alongside visual inspection of image composition, text wrapping and section spacing.
+
+### Technical decisions
+
+**Shared no-eyebrow modifier**
+
+The absence of an eyebrow changes the height and spacing requirements of a product content frame.
+
+Instead of leaving unused space or duplicating the product component, the implementation uses the shared `.category-product--without-eyebrow` modifier.
+
+Its responsive content-frame dimensions are:
+
+| Viewport | Content-frame height |
+|---|---:|
+| Mobile | 297px |
+| Tablet | 267px |
+| Desktop | 308px |
+
+The modifier also accounts for the required section spacing at mobile and tablet widths.
+
+This modifier is reusable for other products that do not require an eyebrow.
+
+**ZX7 desktop content alignment**
+
+The ZX7 desktop composition requires its content frame to begin 144px below the product section's top edge.
+
+This alignment is implemented with a product-specific selector:
+
+`.category-product--zx7 .category-product__content`
+
+The rule is scoped to ZX7 so that the shared no-eyebrow behaviour does not unintentionally alter the alignment of other products, including the XX99 Mark I.
+
+**Alternating product layouts**
+
+The existing reverse modifier is reused for ZX7. The markup order remains consistent across viewports, while CSS controls the desktop visual arrangement.
+
+**Product-specific image sizing**
+
+The ZX9 and ZX7 SVG assets have different intrinsic dimensions and different Figma display dimensions.
+
+Explicit image sizing is therefore retained for each product instead of assuming that all product images should share identical dimensions.
+
+**Design system authority**
+
+No new global design tokens or design-system rules were introduced. The existing `DESIGN_SYSTEM.md` remains unchanged.
+
+### Important debugging discoveries
+
+- Products without an eyebrow may require different content-frame heights at different responsive breakpoints.
+- Shared modifiers should describe reusable component behaviour, while product-specific modifiers should handle individual composition requirements.
+- Desktop content alignment can differ from mathematical vertical centering when the Figma composition deliberately positions the content asymmetrically.
+- SVG intrinsic dimensions do not automatically determine the correct rendered dimensions.
+- Removing an unused product section from a copied page template should not remove the shared category navigation, Best Audio Gear section or footer.
+- Page-specific active navigation states must be checked independently in the desktop navigation, mobile menu and footer.
+
+### Lessons learned
+
+- A shared component architecture makes additional category pages easier to implement without duplicating entire stylesheets.
+- Modifier-based styling provides flexibility while keeping common component behaviour centralized.
+- Figma measurements should guide layout decisions rather than arbitrary pixel adjustments.
+- Responsive verification should include numerical browser measurements and visual inspection.
+- Documentation should capture both the final implementation and the reasoning behind important technical decisions.
+
+### Outstanding work
+
+- Earphones category page.
+- Product detail pages.
+- Shopping cart and checkout functionality.
+- Broader accessibility review and cross-browser testing.
+
 ### Next milestone
-Implement the Speakers and Earphones category pages, continuing to reuse the established site components and responsive product-listing architecture.
+
+Implement the responsive Earphones category page using the established shared category-page architecture.
