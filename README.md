@@ -30,7 +30,7 @@ Figma is the source of truth for layout, composition, spacing, dimensions and as
 
 ## Current Development Status
 
-**In development — Responsive homepage, Headphones and Speakers category pages have been implemented and visually verified.**
+**In development — Responsive homepage and all three category pages (Headphones, Speakers and Earphones) have been implemented and visually verified.**
 
 ### Completed milestones
 
@@ -47,7 +47,7 @@ Figma is the source of truth for layout, composition, spacing, dimensions and as
 - Accessible responsive desktop and mobile navigation, including native dialog behaviour, keyboard interaction and focus management.
 - Completed Headphones category page, including:
   - Responsive category-page banner.
-  - XX99 Mark II, XX99 Mark I and XX59 featured product sections.
+  - XX99 Mark II, XX99 Mark I and XX59 product sections.
   - Alternating desktop product layouts.
   - Product-specific image sizing and responsive content layouts.
   - Shared category navigation.
@@ -61,14 +61,20 @@ Figma is the source of truth for layout, composition, spacing, dimensions and as
   - Shared category navigation.
   - Shared Best Audio Gear section.
   - Shared responsive footer.
-- Reused shared components across the homepage, Headphones and Speakers category pages instead of maintaining separate copies.
+- Completed Earphones category page, including:
+  - Responsive category-page banner.
+  - YX1 Wireless Earphones product section.
+  - Responsive product image positioning and sizing.
+  - Shared category navigation.
+  - Shared Best Audio Gear section.
+  - Shared responsive footer.
+- Reused shared components across the homepage, Headphones, Speakers and Earphones pages instead of maintaining separate copies.
 - Measurement-driven responsive testing against supplied Figma references at 375px, 768px and 1440px.
 - Intermediate viewport debugging and fractional viewport-width testing.
 - Keyboard focus indicators and navigation interaction states.
 
 ### Still in progress
 
-- Earphones category page.
 - Product detail pages.
 - Shopping cart and checkout functionality.
 - Broader accessibility review and cross-browser testing.
@@ -152,6 +158,7 @@ Audiophile-Project/
 │   ├── yx1-image-desktop.svg
 │   ├── yx1-image-tablet.svg
 │   ├── yx1-image-mobile.svg
+│   ├── yx1-earphone.svg
 │   │
 │   ├── best-gear-image-desktop.svg
 │   ├── best-gear-image-tablet.svg
@@ -191,6 +198,7 @@ Audiophile-Project/
 ├── headphones.html
 ├── index.html
 ├── speakers.html
+├── earphones.html
 └── README.md
 ```
 

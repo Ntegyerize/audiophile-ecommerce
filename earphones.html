@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="./styles/global.css">
+  <link rel="stylesheet" href="./styles/components/header.css">
+  <link rel="stylesheet" href="./styles/components/category-cards.css">
+  <link rel="stylesheet" href="./styles/components/category-page-banner.css">
+  <link rel="stylesheet" href="./styles/components/buttons.css">
+  <link rel="stylesheet" href="./styles/components/category-product.css">
+  <link rel="stylesheet" href="./styles/components/featured-best-gear.css">
+  <link rel="stylesheet" href="./styles/components/footer.css">
+
+  <title>Audiophile | Earphones</title>
+
+  <script src="./scripts/main.js" defer></script>
+</head>
+
+<body>
+
+  <!-- Global site header -->
+  <header class="site-header">
+
+    <div class="site-header__container">
+
+      <!-- Mobile menu control -->
+      <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false"
+        aria-controls="mobile-navigation">
+        <img src="./assets/icon-hamburger.svg" alt="">
+      </button>
+
+      <!-- Logo -->
+      <a href="./index.html" class="site-header__logo" aria-label="Audiophile home">
+        <img src="./assets/audiophile-logo.svg" alt="">
+      </a>
+
+      <!-- Shopping cart -->
+      <a href="./cart.html" class="site-header__cart" aria-label="Shopping cart">
+        <img src="./assets/icon-cart.svg" alt="">
+      </a>
+
+    </div>
+
+    <!-- Navigation -->
+    <div class="site-navigation">
+
+      <!-- Desktop navigation -->
+      <nav class="site-navigation__desktop-nav" aria-label="Main navigation">
+
+        <ul class="site-navigation__desktop">
+
+          <li>
+            <a href="./index.html">Home</a>
+          </li>
+
+          <li>
+            <a href="./headphones.html">Headphones</a>
+          </li>
+
+          <li>
+            <a href="./speakers.html">Speakers</a>
+          </li>
+
+          <li>
+            <a href="./earphones.html" aria-current="page">Earphones</a>
+          </li>
+
+        </ul>
+
+      </nav>
+
+      <!-- Mobile navigation dialog -->
+      <dialog class="mobile-navigation" id="mobile-navigation" aria-label="Mobile navigation">
+
+        <div class="mobile-navigation__topbar">
+
+          <button class="menu-close" type="button" aria-label="Close navigation menu" autofocus>
+            <span class="menu-close__icon" aria-hidden="true"></span>
+          </button>
+
+        </div>
+
+        <nav aria-label="Mobile category navigation">
+
+          <ul class="site-navigation__mobile">
+
+            <!-- Headphones -->
+            <li class="category-card category-card--headphones category-card--menu">
+
+              <img class="category-card__image" src="./assets/figma-source/raw-05.png" alt="" width="438" height="570"
+                loading="lazy" decoding="async">
+
+              <div class="category-card__content">
+                <h2 class="category-card__title">Headphones</h2>
+
+                <a href="./headphones.html" class="category-card__link">
+                  Shop
+                </a>
+              </div>
+
+            </li>
+
+            <!-- Speakers -->
+            <li class="category-card category-card--speakers category-card--menu">
+
+              <img class="category-card__image" src="./assets/figma-source/raw-02.png" alt="" width="228" height="274"
+                loading="lazy" decoding="async">
+
+              <div class="category-card__content">
+                <h2 class="category-card__title">Speakers</h2>
+
+                <a href="./speakers.html" class="category-card__link">
+                  Shop
+                </a>
+              </div>
+
+            </li>
+
+            <!-- Earphones -->
+            <li class="category-card category-card--earphones category-card--menu">
+
+              <img class="category-card__image" src="./assets/figma-source/raw-07.png" alt="" width="324" height="295"
+                loading="lazy" decoding="async">
+
+              <div class="category-card__content">
+                <h2 class="category-card__title">Earphones</h2>
+
+                <a href="./earphones.html" class="category-card__link" aria-current="page">
+                  Shop
+                </a>
+              </div>
+
+            </li>
+
+          </ul>
+
+        </nav>
+
+      </dialog>
+
+    </div>
+
+  </header>
+
+  <!-- Main page content -->
+  <main class="category-page-main">
+
+    <!-- Category title banner -->
+    <section class="category-page-banner" aria-labelledby="category-page-title">
+
+      <h1 class="category-page-banner__title" id="category-page-title">
+        Earphones
+      </h1>
+
+    </section>
+
+    <section class="category-product category-product--yx1" aria-labelledby="yx1-title">
+      <div class="category-product__image-card">
+        <img class="category-product__image" src="./assets/yx1-earphone.svg" alt="YX1 wireless earphones" width="296"
+          height="298">
+      </div>
+
+      <div class="category-product__content">
+        <p class="category-product__eyebrow">New Product</p>
+
+        <h2 class="category-product__title" id="yx1-title">
+          <span>YX1 Wireless</span>
+          <span>Earphones</span>
+        </h2>
+
+        <p class="category-product__description">
+          Tailor your listening experience with bespoke dynamic drivers from
+          the new YX1 Wireless Earphones. Enjoy incredible high-fidelity
+          sound even in noisy environments with its active noise cancellation
+          feature.
+        </p>
+
+        <a href="./product-yx1-earphones.html" class="button button--primary">
+          See Product
+        </a>
+      </div>
+    </section>
+    <!-- =========================================
+     PRODUCT CATEGORIES
+========================================= -->
+    <section class="category-navigation" aria-label="Shop by category">
+
+      <div class="category-navigation__container">
+
+        <ul class="category-grid">
+
+          <li class="category-card category-card--headphones">
+            <!-- Headphones card content -->
+            <img class="category-card__image" src="./assets/figma-source/raw-05.png" alt="" width="438" height="570"
+              loading="lazy" decoding="async">
+            <div class="category-card__content">
+              <h2 class="category-card__title">Headphones</h2>
+              <a href="./headphones.html" class="category-card__link">Shop</a>
+            </div>
+          </li>
+
+          <li class="category-card category-card--speakers">
+            <!-- Speakers card content -->
+            <img class="category-card__image" src="./assets/figma-source/raw-02.png" alt="" width="228" height="274"
+              loading="lazy" decoding="async">
+            <div class="category-card__content">
+              <h2 class="category-card__title">Speakers</h2>
+              <a href="./speakers.html" class="category-card__link">Shop</a>
+            </div>
+          </li>
+
+          <li class="category-card category-card--earphones">
+            <!-- Earphones card content -->
+            <img class="category-card__image" src="./assets/figma-source/raw-07.png" alt="" width="324" height="295"
+              loading="lazy" decoding="async">
+
+            <div class="category-card__content">
+              <h2 class="category-card__title">Earphones</h2>
+              <a href="./earphones.html" class="category-card__link">Shop</a>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+    <!-- =========================================
+     BEST GEAR SECTION
+========================================= -->
+
+    <section class="best-gear" aria-labelledby="best-gear-title">
+      <div class="best-gear__container">
+
+        <!-- Text content -->
+        <div class="best-gear__content">
+
+          <h2 class="best-gear__title" id="best-gear-title">
+            Bringing you the
+            <span>best</span>
+            audio gear
+          </h2>
+
+          <p class="best-gear__description">
+            Located at the heart of New York City,
+            Audiophile is the premier store for high end headphones,
+            earphones, speakers, and audio accessories.
+            We have a large showroom and luxury demonstration rooms
+            available for you to browse and experience a wide
+            range of our products. Stop by our store to meet some
+            of the fantastic people who make Audiophile the best
+            place to buy your portable audio equipment.
+          </p>
+
+        </div>
+
+        <!-- Responsive photography -->
+        <picture class="best-gear__picture">
+
+          <source media="(width < 600px)" srcset="./assets/best-gear-image-mobile.svg">
+
+          <source media="(width < 1024px)" srcset="./assets/best-gear-image-tablet.svg">
+
+          <img src="./assets/best-gear-image-desktop.svg" alt="Audiophile audio equipment" width="540" height="588"
+            loading="lazy" decoding="async">
+
+        </picture>
+
+      </div>
+    </section>
+  </main>
+  <!-- =========================================
+     FOOTER
+========================================= -->
+
+  <footer class="footer">
+    <div class="footer__container">
+
+      <div class="footer__accent" aria-hidden="true"></div>
+
+      <div class="footer__top">
+        <a href="./index.html" class="footer__logo" aria-label="Audiophile home">
+          <img src="./assets/audiophile-logo.svg" alt="">
+        </a>
+
+        <nav class="footer__nav" aria-label="Footer navigation">
+          <ul class="footer__nav-list">
+            <li><a href="./index.html">Home</a></li>
+            <li><a href="./headphones.html">Headphones</a></li>
+            <li><a href="./speakers.html">Speakers</a></li>
+            <li><a href="./earphones.html" aria-current="page">Earphones</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <p class="footer__description">
+        Audiophile is an all in one stop to fulfill your audio needs.
+        We're a small team of music lovers and sound specialists who
+        are devoted to helping you get the most out of personal audio.
+        Come and visit our demo facility - we're open 7 days a week.
+      </p>
+
+      <div class="footer__bottom">
+        <p class="footer__copyright">
+          Copyright 2021. All Rights Reserved
+        </p>
+
+        <div class="footer__social-links">
+
+          <a href="#" class="footer__social-link footer__social-link--facebook" aria-label="Audiophile on Facebook">
+            <span aria-hidden="true"></span>
+          </a>
+
+          <a href="#" class="footer__social-link footer__social-link--twitter" aria-label="Audiophile on Twitter">
+            <span aria-hidden="true"></span>
+          </a>
+
+          <a href="#" class="footer__social-link footer__social-link--instagram" aria-label="Audiophile on Instagram">
+            <span aria-hidden="true"></span>
+          </a>
+
+        </div>
+      </div>
+
+    </div>
+  </footer>
+</body>
+
+</html>

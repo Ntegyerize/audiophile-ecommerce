@@ -1201,6 +1201,240 @@ No new global design tokens or design-system rules were introduced. The existing
 - Shopping cart and checkout functionality.
 - Broader accessibility review and cross-browser testing.
 
+---
+
+## Development Entry 08 – Responsive Earphones Category Page
+
+**Date:** 16 December 2026
+
+### Objective
+
+Implement the responsive Earphones category page using the shared category-page architecture established during the Headphones and Speakers implementations.
+
+The page features one product:
+
+- YX1 Wireless Earphones.
+
+The implementation reuses the existing site header, responsive navigation, category-page banner, category product component, category navigation, Best Audio Gear section and footer.
+
+### Work completed
+
+#### 1. Earphones category page structure
+
+Created `earphones.html` using the established category-page structure.
+
+Implemented the responsive category-page banner with the title `Earphones`.
+
+Added a single YX1 Wireless Earphones product section using the shared category product structure.
+
+Updated the page navigation to identify Earphones as the current page in:
+
+- Desktop navigation.
+- Mobile navigation.
+- Footer navigation.
+
+Retained the shared category navigation, Best Audio Gear section and footer.
+
+#### 2. YX1 Wireless Earphones product section
+
+Implemented the YX1 product section using:
+
+- `assets/yx1-earphone.svg`
+- `.category-product`
+- `.category-product--yx1`
+
+The product section includes:
+
+- New Product eyebrow.
+- YX1 Wireless Earphones heading.
+- Product description.
+- See Product CTA.
+
+The exact product description is:
+
+"Tailor your listening experience with bespoke dynamic drivers from the new YX1 Wireless Earphones. Enjoy incredible high-fidelity sound even in noisy environments with its active noise cancellation feature."
+
+The headline uses two spans:
+
+- `YX1 Wireless`
+- `Earphones`
+
+This preserves the intended two-line heading composition.
+
+#### 3. YX1 artwork investigation and implementation
+
+Investigated the available YX1 SVG assets and the corresponding Figma image layers.
+
+The exported `assets/yx1-earphone.svg` has intrinsic dimensions of 296 × 298px, matching the dimensions of the inner product/shadow group in the desktop Figma design.
+
+An attempted separate export, `yx1-category-image.svg`, produced an identical file. The two files were confirmed to have matching SHA256 hashes.
+
+The duplicate asset was removed, and the implementation retained one product artwork asset:
+
+`assets/yx1-earphone.svg`
+
+The selected artwork is positioned using the YX1-specific modifier rather than introducing another duplicated image asset.
+
+#### 4. Shared component reuse
+
+Reused the established components:
+
+- Site header and responsive navigation.
+- Category-page banner.
+- Category product structure and stylesheet.
+- Shared category navigation.
+- Best Audio Gear section.
+- Responsive footer.
+
+The existing product content styles were sufficient for the YX1 layout. No additional content-layout rules were required.
+
+Only YX1-specific image positioning and dimensions were added to `category-product.css`.
+
+### Responsive testing and verification
+
+The Earphones page was visually inspected and approved at all three supplied Figma reference widths.
+
+| Viewport | Reference | Result |
+|---:|---|---|
+| 375px | Mobile | Approved |
+| 768px | Tablet | Approved |
+| 1440px | Desktop | Approved |
+
+#### Product section dimensions
+
+| Viewport | Section position | Section dimensions |
+|---|---|---|
+| Mobile | X: 24px, Y: 256px | 327 × 724px |
+| Tablet | X: 39px, Y: 456px | 689 × 706px |
+| Desktop | X: 165px, Y: 496px | 1110 × 560px |
+
+#### YX1 image card dimensions
+
+| Viewport | Position | Dimensions |
+|---|---|---|
+| Mobile | X: 24.17px, Y: 256px | 327 × 352px |
+| Tablet | X: 39.5px, Y: 456px | 689 × 352px |
+| Desktop | X: 165px, Y: 496px | 540 × 560px |
+
+#### YX1 product artwork dimensions
+
+| Viewport | Position | Dimensions |
+|---|---|---|
+| Mobile | X: 66.67px, Y: 296px | 242 × 244px |
+| Tablet | X: 263px, Y: 496px | 242 × 244px |
+| Desktop | X: 287px, Y: 627px | 296 × 298px |
+
+The browser measurements were compared with the Figma product-group coordinates. The fractional horizontal differences on mobile and tablet result from the centered image-card layout.
+
+#### Content layout verification
+
+The existing shared content styles matched the Figma measurements at all three reference widths.
+
+**Mobile — 375px**
+
+| Element | Browser position | Dimensions |
+|---|---|---|
+| Content frame | X: 24.17px, Y: 640px | 327 × 340px |
+| Eyebrow | Y: 640px | 199 × 19px |
+| Headline | Y: 683px | 327 × 76px |
+| Description | Y: 783px | 327 × 125px |
+| CTA | Y: 932px | 160 × 48px |
+
+**Tablet — 768px**
+
+| Element | Browser position | Dimensions |
+|---|---|---|
+| Content frame | X: 98px, Y: 860px | 572 × 302px |
+| Eyebrow | Y: 860px | 199 × 19px |
+| Headline | Y: 895px | 572 × 88px |
+| Description | Y: 1015px | 572 × 75px |
+| CTA | Y: 1114px | 160 × 48px |
+
+**Desktop — 1440px**
+
+| Element | Browser position | Dimensions |
+|---|---|---|
+| Content frame | X: 830px, Y: 604.5px | 445 × 343px |
+| Eyebrow | Y: 604.5px | 199 × 19px |
+| Headline | Y: 639.5px | 445 × 88px |
+| Description | Y: 759.5px | 445 × 100px |
+| CTA | Y: 899.5px | 160 × 48px |
+
+The half-pixel desktop position differences are consistent with fractional layout alignment and did not require arbitrary CSS offsets.
+
+### Technical decisions
+
+**Shared content component**
+
+The existing `.category-product` content styles already produced the required YX1 layout at mobile, tablet and desktop widths.
+
+No additional content-specific CSS overrides were introduced.
+
+**Correct headline structure**
+
+The initial headline markup caused `Wireless Earphones` to wrap onto two lines, creating an unintended three-line headline.
+
+The browser measurements showed that this added 38px to the content frame and pushed the description and CTA down by the same amount.
+
+The issue was resolved by changing the heading spans to:
+
+- `YX1 Wireless`
+- `Earphones`
+
+This restored the intended two-line headline and brought the content frame back to its exact 340px mobile height without changing the CSS.
+
+**YX1-specific image modifier**
+
+The image requirements differ from the ZX9 and ZX7 products.
+
+The `.category-product--yx1` modifier isolates the YX1 image sizing and positioning.
+
+Mobile and tablet use:
+
+- Image-card top padding: 40px.
+- Product artwork: 242 × 244px.
+
+Desktop uses:
+
+- Image-card top padding: 131px.
+- Product artwork: 296 × 298px.
+
+These rules allow the shared category product component to support YX1 without altering the other product layouts.
+
+**Asset management**
+
+The implementation retains one YX1 category product artwork asset, `assets/yx1-earphone.svg`.
+
+The attempted duplicate export was removed after its SHA256 hash was confirmed to be identical to the existing asset.
+
+**Design system authority**
+
+No new global design tokens or design-system rules were introduced. The existing `DESIGN_SYSTEM.md` remains unchanged.
+
+### Important debugging discoveries
+
+- A headline wrapping problem can originate in HTML content structure rather than CSS typography or available width.
+- Correctly grouping text into spans can restore the intended layout without introducing unnecessary style overrides.
+- The existing category product component can accommodate products with different content and image requirements through scoped modifier classes.
+- An SVG's intrinsic dimensions can match one Figma layer while another separately measured layer has different dimensions. The exported artwork and actual rendered composition must be inspected independently.
+- Identical asset exports should not be retained as separate files without a genuine implementation requirement.
+- Fractional browser coordinates should be evaluated against the actual rendered geometry rather than corrected with arbitrary offsets.
+
+### Lessons learned
+
+- Investigate content wrapping before changing typography or dimensions.
+- Reuse shared content styles when they already match the design.
+- Isolate product-specific artwork requirements through modifiers.
+- Verify image and content geometry independently at each responsive breakpoint.
+- Keep the project asset library free of unnecessary duplicates.
+- Measurement-driven implementation helps preserve visual consistency across multiple category pages.
+
+### Outstanding work
+
+- Product detail pages.
+- Shopping cart and checkout functionality.
+- Broader accessibility review and cross-browser testing.
+
 ### Next milestone
 
-Implement the responsive Earphones category page using the established shared category-page architecture.
+Begin implementing the responsive product detail pages, continuing to reuse the established components and maintain consistency with the supplied Figma designs.

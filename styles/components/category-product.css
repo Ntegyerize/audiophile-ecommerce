@@ -61,6 +61,19 @@
 }
 
 /* =========================================
+   YX1 EARPHONES — MOBILE / TABLET
+========================================= */
+
+.category-product--yx1 .category-product__image-card {
+  padding-top: 40px;
+}
+
+.category-product--yx1 .category-product__image {
+  width: 242px;
+  height: 244px;
+}
+
+/* =========================================
    PRODUCT CONTENT
 ========================================= */
 
@@ -456,5 +469,18 @@
 
   align-self: flex-start;
   margin-top: 144px;
+}
+
+/* =========================================
+   YX1 EARPHONES — DESKTOP
+========================================= */
+
+.category-product--yx1 .category-product__image-card {
+  padding-top: 131px;
+}
+
+.category-product--yx1 .category-product__image {
+  width: 296px;
+  height: 298px;
 }
 }
