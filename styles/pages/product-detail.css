@@ -1,0 +1,49 @@
+/* =========================================
+   PRODUCT DETAIL PAGE — SECTION LAYOUT
+========================================= */
+
+.product-detail-page__sections {
+  display: flex;
+  flex-direction: column;
+}
+
+
+/* =========================================
+   PRODUCT DETAIL PAGE — SECTION SPACING
+========================================= */
+
+/* Features */
+
+.product-detail-page__sections > .product-features {
+  margin-block-start: var(--product-gap-before-features);
+  margin-inline: auto;
+}
+
+/* Product gallery */
+
+.product-detail-page__sections > .product-gallery {
+  margin-block-start: var(--product-gap-before-gallery);
+  margin-inline: auto;
+}
+
+/* Recommendations */
+
+.product-detail-page__sections > .product-recommendations {
+  margin-block-start: var(--product-gap-before-recommendations);
+  margin-inline: auto;
+}
+
+/* Category navigation */
+
+.product-detail-page__sections > .category-navigation {
+  margin-block-start: var(--product-gap-before-category-navigation);
+  padding-block-start: 0;
+}
+
+/* Best Gear */
+
+.product-detail-page__sections > .best-gear {
+  margin-block-start: var(--product-gap-before-best-gear);
+  margin-block-end: var(--page-section-gap);
+  padding-block-start: 0;
+}

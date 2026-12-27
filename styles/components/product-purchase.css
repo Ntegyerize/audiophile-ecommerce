@@ -1,0 +1,97 @@
+
+/* =========================================
+   PRODUCT PURCHASE CONTROLS
+========================================= */
+
+.product-purchase {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+
+  width: 296px;
+  height: 48px;
+}
+
+/* Quantity selector */
+
+.product-purchase__quantity {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  align-items: center;
+
+  width: 120px;
+  height: 48px;
+  flex-shrink: 0;
+
+  background-color: #F1F1F1;
+}
+
+.product-purchase__quantity button {
+  display: grid;
+  place-items: center;
+
+  width: 100%;
+  height: 48px;
+  padding: 0;
+
+  border: 0;
+  background: transparent;
+
+  color: rgb(0 0 0 / 50%);
+
+  font-family: var(--font-primary);
+  font-size: 13px;
+  font-weight: var(--font-bold);
+  line-height: 1;
+  letter-spacing: 1px;
+
+  cursor: pointer;
+  transition: color 150ms ease;
+}
+
+.product-purchase__quantity button:hover {
+  color: var(--color-primary);
+}
+
+.product-purchase__quantity button:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: -3px;
+}
+
+.product-purchase__quantity output {
+  display: grid;
+  place-items: center;
+
+  width: 100%;
+  height: 48px;
+
+  color: var(--color-dark);
+
+  font-family: var(--font-primary);
+  font-size: 13px;
+  font-weight: var(--font-bold);
+  line-height: 1;
+}
+
+/* Add to Cart */
+
+.product-purchase > .button {
+  width: 160px;
+  height: 48px;
+  flex-shrink: 0;
+}
+/* =========================================
+   PRODUCT PURCHASE — MOBILE
+========================================= */
+
+@media (width < 600px) {
+  .product-purchase {
+    width: min(296px, 100%);
+  }
+
+  .product-purchase > .button {
+    width: auto;
+    flex: 1 1 0;
+    min-width: 0;
+  }
+}

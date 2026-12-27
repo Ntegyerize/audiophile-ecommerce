@@ -2,10 +2,7 @@
    HOME CATEGORY CARDS
 ========================================= */
 
-.category-navigation {
-  padding-top: 120px;
-  background-color: #FAFAFA;
-}
+
 
 .category-navigation__container {
   width: min(1110px, calc(100% - 78px));
@@ -203,9 +200,7 @@
 
 @media (width < 1024px) {
 
-  .category-navigation {
-    padding-top: 89px;
-  }
+
 
   .category-card--headphones {
     --category-image-width: 79.92px;
@@ -230,9 +225,6 @@
 ========================================= */
 
 @media (width < 600px) {
-  .category-navigation {
-    padding-top: 83px;
-  }
 
   .category-navigation__container {
     width: calc(100% - 48px);

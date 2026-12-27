@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="./styles/global.css">
+  <link rel="stylesheet" href="./styles/components/header.css">
+  <link rel="stylesheet" href="./styles/components/category-cards.css">
+  <link rel="stylesheet" href="./styles/components/buttons.css">
+  <link rel="stylesheet" href="./styles/components/product-detail.css">
+  <link rel="stylesheet" href="./styles/components/product-features.css">
+  <link rel="stylesheet" href="./styles/components/product-purchase.css">
+  <link rel="stylesheet" href="./styles/components/featured-best-gear.css">
+  <link rel="stylesheet" href="./styles/pages/product-detail.css">
+  <link rel="stylesheet" href="./styles/components/footer.css">
+
+  <title>Audiophile | XX99 Mark II Headphones</title>
+
+  <script src="./scripts/main.js" defer></script>
+</head>
+
+<body>
+
+  <!-- Global site header -->
+  <header class="site-header">
+
+    <div class="site-header__container">
+
+      <!-- Mobile menu control -->
+      <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false"
+        aria-controls="mobile-navigation">
+        <img src="./assets/icon-hamburger.svg" alt="">
+      </button>
+
+      <!-- Logo -->
+      <a href="./index.html" class="site-header__logo" aria-label="Audiophile home">
+        <img src="./assets/audiophile-logo.svg" alt="">
+      </a>
+
+      <!-- Shopping cart -->
+      <a href="./cart.html" class="site-header__cart" aria-label="Shopping cart">
+        <img src="./assets/icon-cart.svg" alt="">
+      </a>
+
+    </div>
+
+    <!-- Navigation -->
+    <div class="site-navigation">
+
+      <!-- Desktop navigation -->
+      <nav class="site-navigation__desktop-nav" aria-label="Main navigation">
+
+        <ul class="site-navigation__desktop">
+
+          <li>
+            <a href="./index.html">Home</a>
+          </li>
+
+          <li>
+            <a href="./headphones.html" aria-current="page">Headphones</a>
+          </li>
+
+          <li>
+            <a href="./speakers.html">Speakers</a>
+          </li>
+
+          <li>
+            <a href="./earphones.html">Earphones</a>
+          </li>
+
+        </ul>
+
+      </nav>
+
+      <!-- Mobile navigation dialog -->
+      <dialog class="mobile-navigation" id="mobile-navigation" aria-label="Mobile navigation">
+
+        <div class="mobile-navigation__topbar">
+
+          <button class="menu-close" type="button" aria-label="Close navigation menu" autofocus>
+            <span class="menu-close__icon" aria-hidden="true"></span>
+          </button>
+
+        </div>
+
+        <nav aria-label="Mobile category navigation">
+
+          <ul class="site-navigation__mobile">
+
+            <!-- Headphones -->
+            <li class="category-card category-card--headphones category-card--menu">
+
+              <img class="category-card__image" src="./assets/figma-source/raw-05.png" alt="" width="438" height="570"
+                loading="lazy" decoding="async">
+
+              <div class="category-card__content">
+                <h2 class="category-card__title">Headphones</h2>
+
+                <a href="./headphones.html" class="category-card__link" aria-current="page">
+                  Shop
+                </a>
+              </div>
+
+            </li>
+
+            <!-- Speakers -->
+            <li class="category-card category-card--speakers category-card--menu">
+
+              <img class="category-card__image" src="./assets/figma-source/raw-02.png" alt="" width="228" height="274"
+                loading="lazy" decoding="async">
+
+              <div class="category-card__content">
+                <h2 class="category-card__title">Speakers</h2>
+
+                <a href="./speakers.html" class="category-card__link">
+                  Shop
+                </a>
+              </div>
+
+            </li>
+
+            <!-- Earphones -->
+            <li class="category-card category-card--earphones category-card--menu">
+
+              <img class="category-card__image" src="./assets/figma-source/raw-07.png" alt="" width="324" height="295"
+                loading="lazy" decoding="async">
+
+              <div class="category-card__content">
+                <h2 class="category-card__title">Earphones</h2>
+
+                <a href="./earphones.html" class="category-card__link">
+                  Shop
+                </a>
+              </div>
+
+            </li>
+
+          </ul>
+
+        </nav>
+
+      </dialog>
+
+    </div>
+
+  </header>
+
+  <!-- Main page content -->
+  <main class="product-detail-page">
+
+
+    <!-- Go Back -->
+    <div class="product-detail__back">
+      <a href="./headphones.html">Go Back</a>
+    </div>
+    <div class="product-detail-page__sections">
+    <!-- XX99 Mark II Product Detail -->
+    <section class="product-detail" aria-labelledby="product-title">
+
+      <!-- Product Gallery -->
+      <div class="product-detail__gallery">
+        <img class="product-detail__image" src="./assets/xx99-mark-two-headphones.svg"
+          alt="XX99 Mark II over-ear headphones" width="350" height="386">
+      </div>
+
+      <!-- Product Information -->
+      <div class="product-detail__content">
+
+        <p class="product-detail__eyebrow">New Product</p>
+
+        <h1 class="product-detail__title" id="product-title">
+          <span>XX99 Mark II</span>
+          <span>Headphones</span>
+        </h1>
+
+        <p class="product-detail__description">
+          The new XX99 Mark II headphones is the pinnacle of pristine audio.
+          It redefines your premium headphone experience by reproducing
+          the balanced depth and precision of studio-quality sound.
+        </p>
+
+        <p class="product-detail__price">$ 2,999</p>
+
+        <!-- Purchase Controls -->
+        <div class="product-purchase">
+
+          <div class="product-purchase__quantity" role="group" aria-label="Choose quantity">
+            <button type="button" aria-label="Decrease quantity">−</button>
+            <output aria-live="polite">1</output>
+            <button type="button" aria-label="Increase quantity">+</button>
+          </div>
+
+          <button type="button" class="button button--primary">
+            Add to Cart
+          </button>
+
+        </div>
+
+      </div>
+
+    </section>
+    <!-- =========================================
+         PRODUCT FEATURES AND BOX CONTENTS
+    ========================================= -->
+
+    <section class="product-features" aria-label="Product features and box contents">
+
+      <!-- Features -->
+      <div class="product-features__details">
+
+        <h2 class="product-features__title" id="features-title">
+          Features
+        </h2>
+
+        <div class="product-features__description">
+          <p>
+            Featuring a genuine leather head strap and premium earcups, these headphones deliver
+            superior comfort for those who like to enjoy endless listening. It includes intuitive controls
+            designed for any situation. Whether you're taking a business call or just in your own
+            personal space, the auto on/off and pause features ensure that you'll never miss a beat.
+          </p>
+
+          <p>
+            The advanced Active Noise Cancellation with built-in equalizer allow you to experience
+            your audio world on your terms. It lets you enjoy your audio in peace, but quickly interact
+            with your surroundings when you need to. Combined with Bluetooth 5.0 compliant
+            connectivity and 17 hour battery life, the XX99 Mark II headphones gives you superior
+            sound, cutting-edge technology, and a modern design aesthetic.
+          </p>
+        </div>
+
+      </div>
+
+      <!-- In the Box -->
+      <div class="product-features__box">
+
+        <h2 class="product-features__title" id="box-title">
+          In the Box
+        </h2>
+
+        <ul class="product-features__list">
+          <li>
+            <span class="product-features__quantity">1x</span>
+            <span class="product-features__item">Headphone Unit</span>
+          </li>
+
+          <li>
+            <span class="product-features__quantity">2x</span>
+            <span class="product-features__item">Replacement Earcups</span>
+          </li>
+
+          <li>
+            <span class="product-features__quantity">1x</span>
+            <span class="product-features__item">User Manual</span>
+          </li>
+
+          <li>
+            <span class="product-features__quantity">1x</span>
+            <span class="product-features__item">3.5mm 5m Audio Cable</span>
+          </li>
+
+          <li>
+            <span class="product-features__quantity">1x</span>
+            <span class="product-features__item">Travel Bag</span>
+          </li>
+        </ul>
+
+      </div>
+
+    </section>
+    <!-- PRODUCT GALLERY -->
+    <section class="product-gallery" aria-label="XX99 Mark II photo gallery">
+
+      <div class="product-gallery__stack">
+
+        <!-- Top left image -->
+        <figure class="product-gallery__item product-gallery__item--small">
+          <picture>
+            <source media="(max-width: 599px)" srcset="./assets/images/xx99-mark-two-gallery-01-source.jpg">
+            <img src="./assets/images/xx99-mark-two-gallery-01.jpg" alt="Man wearing the XX99 Mark II headphones"
+              loading="lazy" decoding="async">
+          </picture>
+        </figure>
+
+        <!-- Bottom left image -->
+        <figure class="product-gallery__item product-gallery__item--small">
+          <picture>
+            <source media="(max-width: 599px)" srcset="./assets/images/xx99-mark-two-gallery-02-source.jpg">
+            <img src="./assets/images/xx99-mark-two-gallery-02.jpg" alt="XX99 Mark II headphones alongside a phone"
+              loading="lazy" decoding="async">
+          </picture>
+        </figure>
+
+      </div>
+
+      <!-- Large right image -->
+      <figure class="product-gallery__item product-gallery__item--large">
+        <picture>
+          <source media="(max-width: 599px)" srcset="./assets/images/xx99-mark-two-gallery-03-source.jpg">
+          <img src="./assets/images/xx99-mark-two-gallery-03.jpg" alt="Close-up of the XX99 Mark II headphone earcups"
+            loading="lazy" decoding="async">
+        </picture>
+      </figure>
+
+    </section>
+    <!-- PRODUCT RECOMMENDATIONS -->
+    <section class="product-recommendations" aria-labelledby="product-recommendations__title">
+      <h2 class="product-recommendations__title" id="product-recommendations__title">
+        YOU MAY ALSO LIKE
+      </h2>
+
+      <div class="product-recommendations__list">
+
+        <!-- Recommendation 1 -->
+        <article class="product-recommendations__card">
+          <figure class="product-recommendations__image">
+            <picture>
+              <source media="(max-width: 599px)" srcset="./assets/images/recommendation-01-mobile.png">
+              <img src="./assets/images/recommendation-01.png" alt="XX99 Mark I headphones" loading="lazy"
+                decoding="async">
+            </picture>
+          </figure>
+
+          <h3 class="product-recommendations__name">
+            XX99 MARK I
+          </h3>
+
+          <a href="product-xx99-mark-one-headphones.html" class="product-recommendations__link">
+            SEE PRODUCT
+          </a>
+        </article>
+
+        <!-- Recommendation 2 -->
+        <article class="product-recommendations__card">
+          <figure class="product-recommendations__image">
+            <picture>
+              <source media="(max-width: 599px)" srcset="./assets/images/recommendation-02-mobile.png">
+              <img src="./assets/images/recommendation-02.png" alt="XX59 headphones" loading="lazy" decoding="async">
+            </picture>
+          </figure>
+
+          <h3 class="product-recommendations__name">
+            XX59
+          </h3>
+
+          <a href="product-xx59-headphones.html" class="product-recommendations__link">
+            SEE PRODUCT
+          </a>
+        </article>
+
+        <!-- Recommendation 3 -->
+        <article class="product-recommendations__card">
+          <figure class="product-recommendations__image">
+            <picture>
+              <source media="(max-width: 599px)" srcset="./assets/images/recommendation-03-mobile.png">
+              <img src="./assets/images/recommendation-03.png" alt="ZX9 speaker" loading="lazy" decoding="async">
+            </picture>
+          </figure>
+
+          <h3 class="product-recommendations__name">
+            ZX9 SPEAKER
+          </h3>
+
+          <a href="product-zx9-speaker.html" class="product-recommendations__link">
+            SEE PRODUCT
+          </a>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- =========================================
+     PRODUCT CATEGORIES
+========================================= -->
+    <section class="category-navigation" aria-label="Shop by category">
+
+      <div class="category-navigation__container">
+
+        <ul class="category-grid">
+
+          <li class="category-card category-card--headphones">
+            <!-- Headphones card content -->
+            <img class="category-card__image" src="./assets/figma-source/raw-05.png" alt="" width="438" height="570"
+              loading="lazy" decoding="async">
+            <div class="category-card__content">
+              <h2 class="category-card__title">Headphones</h2>
+              <a href="./headphones.html" class="category-card__link">Shop</a>
+            </div>
+          </li>
+
+          <li class="category-card category-card--speakers">
+            <!-- Speakers card content -->
+            <img class="category-card__image" src="./assets/figma-source/raw-02.png" alt="" width="228" height="274"
+              loading="lazy" decoding="async">
+            <div class="category-card__content">
+              <h2 class="category-card__title">Speakers</h2>
+              <a href="./speakers.html" class="category-card__link">Shop</a>
+            </div>
+          </li>
+
+          <li class="category-card category-card--earphones">
+            <!-- Earphones card content -->
+            <img class="category-card__image" src="./assets/figma-source/raw-07.png" alt="" width="324" height="295"
+              loading="lazy" decoding="async">
+
+            <div class="category-card__content">
+              <h2 class="category-card__title">Earphones</h2>
+              <a href="./earphones.html" class="category-card__link">Shop</a>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+    <!-- =========================================
+     BEST GEAR SECTION
+  ========================================= -->
+
+    <section class="best-gear" aria-labelledby="best-gear-title">
+      <div class="best-gear__container">
+
+        <!-- Text content -->
+        <div class="best-gear__content">
+
+          <h2 class="best-gear__title" id="best-gear-title">
+            Bringing you the
+            <span>best</span>
+            audio gear
+          </h2>
+
+          <p class="best-gear__description">
+            Located at the heart of New York City,
+            Audiophile is the premier store for high end headphones,
+            earphones, speakers, and audio accessories.
+            We have a large showroom and luxury demonstration rooms
+            available for you to browse and experience a wide
+            range of our products. Stop by our store to meet some
+            of the fantastic people who make Audiophile the best
+            place to buy your portable audio equipment.
+          </p>
+
+        </div>
+
+        <!-- Responsive photography -->
+        <picture class="best-gear__picture">
+
+          <source media="(width < 600px)" srcset="./assets/best-gear-image-mobile.svg">
+
+          <source media="(width < 1024px)" srcset="./assets/best-gear-image-tablet.svg">
+
+          <img src="./assets/best-gear-image-desktop.svg" alt="Audiophile audio equipment" width="540" height="588"
+            loading="lazy" decoding="async">
+
+        </picture>
+
+      </div>
+    </section>
+    </div>
+  </main>
+  <!-- =========================================
+     FOOTER
+========================================= -->
+
+  <footer class="footer">
+    <div class="footer__container">
+
+      <div class="footer__accent" aria-hidden="true"></div>
+
+      <div class="footer__top">
+        <a href="./index.html" class="footer__logo" aria-label="Audiophile home">
+          <img src="./assets/audiophile-logo.svg" alt="">
+        </a>
+
+        <nav class="footer__nav" aria-label="Footer navigation">
+          <ul class="footer__nav-list">
+            <li><a href="./index.html">Home</a></li>
+            <li><a href="./headphones.html" aria-current="page">Headphones</a></li>
+            <li><a href="./speakers.html">Speakers</a></li>
+            <li><a href="./earphones.html">Earphones</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <p class="footer__description">
+        Audiophile is an all in one stop to fulfill your audio needs.
+        We're a small team of music lovers and sound specialists who
+        are devoted to helping you get the most out of personal audio.
+        Come and visit our demo facility - we're open 7 days a week.
+      </p>
+
+      <div class="footer__bottom">
+        <p class="footer__copyright">
+          Copyright 2021. All Rights Reserved
+        </p>
+
+        <div class="footer__social-links">
+
+          <a href="#" class="footer__social-link footer__social-link--facebook" aria-label="Audiophile on Facebook">
+            <span aria-hidden="true"></span>
+          </a>
+
+          <a href="#" class="footer__social-link footer__social-link--twitter" aria-label="Audiophile on Twitter">
+            <span aria-hidden="true"></span>
+          </a>
+
+          <a href="#" class="footer__social-link footer__social-link--instagram" aria-label="Audiophile on Instagram">
+            <span aria-hidden="true"></span>
+          </a>
+
+        </div>
+      </div>
+
+    </div>
+  </footer>
+</body>
+
+</html>

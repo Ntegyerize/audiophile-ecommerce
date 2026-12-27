@@ -4,8 +4,8 @@
 
 - **Project:** Audiophile E-commerce Website
 - **Source:** Frontend Mentor
-- **Technologies:** HTML5, CSS3 and JavaScript 
-- **Status:** In development  
+- **Technologies:** HTML5, CSS3 and JavaScript
+- **Status:** In development
 - **Start date:** 17 November 2026
 
 ---
@@ -70,7 +70,7 @@ Finish and validate the responsive header, then implement the mobile navigation 
 
 ## Development Entry 02 – Responsive Homepage Hero and Header Refinement
 
-**Date:** 20 November 2026  
+**Date:** 20 November 2026
 **Milestone:** Homepage hero composition and responsive header divider completed.
 
 ### Objective
@@ -1435,6 +1435,261 @@ No new global design tokens or design-system rules were introduced. The existing
 - Shopping cart and checkout functionality.
 - Broader accessibility review and cross-browser testing.
 
+## Development Entry 09 – Responsive XX99 Mark II Product Detail Page and Project-Wide Spacing Refinement
+
+### Objective
+
+Implement the first responsive product-detail page using the supplied Frontend Mentor Audiophile Figma design, while maintaining the established component architecture, visual consistency and responsive layout conventions.
+
+After completing the page, review and refine vertical section spacing across the existing project so that major page sections use a consistent, maintainable spacing system.
+
+### Design references and principles
+
+- Figma remains the source of truth for composition, dimensions, spacing, artwork and responsive layouts.
+- Existing shared components should be reused where their structure and styling already match the design.
+- Product-specific requirements should remain scoped to the product-detail implementation.
+- Page-level section spacing should be separated from component-internal spacing.
+- All responsive adjustments should be validated against measured browser geometry rather than arbitrary CSS corrections.
+
+### Work completed
+
+#### 1. XX99 Mark II product-detail page structure
+
+Created `product-xx99-mark-two-headphones.html` with the following main sections:
+
+- Product overview and purchase controls.
+- Product features and included box contents.
+- Product image gallery.
+- Related product recommendations.
+- Shared category navigation.
+- Shared Best Audio Gear section.
+- Shared footer.
+
+The page uses a dedicated `.product-detail-page__sections` wrapper to organize its major content sections in a vertical layout.
+
+The Go Back element remains outside this wrapper.
+
+#### 2. Product overview and purchase controls
+
+Implemented the product overview containing:
+
+- Product artwork.
+- New Product eyebrow.
+- Product title and description.
+- Price.
+- Quantity selection controls.
+- Add to Cart control.
+
+The product overview and purchase controls use dedicated component stylesheets to keep their responsibilities separate.
+
+#### 3. Product features and box contents
+
+Implemented the features section with separate content areas for:
+
+- Product description and features.
+- Included accessories and quantities.
+
+The component retains its own internal layout and typography rather than relying on page-level spacing rules.
+
+#### 4. Product image gallery
+
+Implemented the three-image product gallery using two smaller images stacked alongside one larger image.
+
+The gallery artwork is maintained separately from the component layout, allowing the gallery's responsive presentation to be controlled independently.
+
+#### 5. Product recommendations
+
+Implemented three related-product recommendation cards, including product imagery, product names and navigation links.
+
+The recommendation section has its own component styles while its incoming section gap is controlled by the product-detail page stylesheet.
+
+#### 6. Shared component reuse
+
+Reused the existing:
+
+- Category navigation.
+- Best Audio Gear section.
+- Footer.
+- Shared typography, color and button conventions.
+
+No unnecessary duplicate shared components were introduced for the product-detail page.
+
+### Project-wide section spacing refinement
+
+After completing the product-detail page, the existing vertical spacing rules were reviewed across the homepage, category pages and product-detail page.
+
+The objective was to separate global spacing values from the individual page layouts that consume them.
+
+#### 1. Shared responsive section gap
+
+Introduced the shared `--page-section-gap` token in `styles/global.css`.
+
+| Viewport range | Section-to-footer gap |
+|---|---:|
+| Desktop: 1024px and above | 160px |
+| Tablet and mobile: below 1024px | 120px |
+
+This token controls the external separation between the final major page section and the footer.
+
+#### 2. Homepage spacing
+
+Introduced and organized page-level and homepage-specific spacing tokens.
+
+The homepage uses fixed responsive spacing for its major shared sections, including category navigation and Best Audio Gear.
+
+The featured-product sections retain fluid spacing through:
+
+- `--home-gap-before-zx9`
+- `--home-gap-between-featured-products`
+- `--home-gap-before-yx1`
+
+These values use `clamp()` to scale gradually within defined minimum and maximum limits.
+
+The fluid spacing is deliberately limited to the homepage featured-product composition rather than replacing the fixed responsive section-spacing system.
+
+#### 3. Category-page spacing
+
+Introduced category-specific spacing tokens for:
+
+- The first product section.
+- Spacing between product sections.
+- Category navigation.
+- Best Audio Gear.
+
+The standard desktop spacing is 160px, reducing to 120px below 1024px.
+
+A mobile-specific exception maintains a 64px gap before the first product section below 600px, matching the intended mobile design.
+
+#### 4. Product-detail page spacing
+
+Introduced product-detail-specific spacing tokens for:
+
+- Product features.
+- Product gallery.
+- Product recommendations.
+- Category navigation.
+- Best Audio Gear.
+
+The page stylesheet, `styles/pages/product-detail.css`, now controls the incoming margins between these major sections.
+
+The product-detail page uses 160px desktop gaps and 120px tablet/mobile gaps.
+
+#### 5. Separation of component and page responsibilities
+
+The spacing refinement established the following ownership:
+
+- `styles/global.css` defines shared and page-specific spacing tokens.
+- `styles/pages/home.css` controls homepage section spacing.
+- `styles/pages/category.css` controls category-page section spacing.
+- `styles/pages/product-detail.css` controls product-detail section spacing.
+- Component stylesheets control internal component geometry, dimensions and content spacing.
+
+Legacy component-level spacing declarations that duplicated page-level responsibilities were removed.
+
+In particular:
+
+- Removed obsolete category-navigation top padding from the shared category component.
+- Removed the old fluid top-margin adjustment from the product-features component.
+- Changed the product-recommendations component to retain horizontal centering without owning its incoming page-section margin.
+- Removed duplicated product-detail page-level spacing rules from `styles/components/product-detail.css`.
+- Consolidated the homepage Best Audio Gear rule so incoming and outgoing spacing are maintained in one place.
+
+The Best Audio Gear component itself does not introduce additional top or bottom padding to simulate external page gaps.
+
+### Responsive testing and verification
+
+The product-detail page was validated at the following reference viewport widths:
+
+| Viewport | Main section gaps | Best Audio Gear container height |
+|---|---:|---:|
+| Desktop – 1440px | 160px | 588px |
+| Intermediate desktop – 1100px | 160px | — |
+| Tablet – 768px | 120px | 658px |
+| Mobile – 375px | 120px | 698px |
+
+The five major transitions within the product-detail page were checked:
+
+1. Product overview to features.
+2. Features to product gallery.
+3. Gallery to recommendations.
+4. Recommendations to category navigation.
+5. Category navigation to Best Audio Gear.
+
+All five transitions matched the intended responsive spacing values.
+
+#### Horizontal alignment verification
+
+**Desktop – 1440px**
+
+- Product overview, features and gallery use a 1110px content width.
+- Their left alignment is X = 165px.
+
+**Tablet – 768px**
+
+- Content remains centered with approximately 39px side gutters.
+- Minor fractional width differences between component wrappers were accepted where their rendered alignment remained correct.
+
+**Mobile – 375px**
+
+- The main product sections use approximately 327px of content width.
+- Side gutters remain approximately 24px.
+
+#### Best Audio Gear and footer verification
+
+The final section-to-footer spacing was checked independently of the Best Audio Gear component height.
+
+- Desktop: 160px.
+- Tablet and mobile: 120px.
+- Best Audio Gear internal bottom padding: 0px.
+
+The same external-spacing principle was applied to the homepage and category pages.
+
+#### CSS ownership verification
+
+PowerShell selector-count checks confirmed:
+
+- One homepage Best Audio Gear page-level rule.
+- One category-page Best Audio Gear page-level rule.
+- One rule for each of the five product-detail section-spacing selectors.
+- No remaining duplicate product-recommendations, category-navigation or Best Audio Gear page-level rules in `styles/components/product-detail.css`.
+
+A final visual inspection confirmed that the spacing cleanup did not introduce visible layout regressions.
+
+### Important debugging discoveries
+
+- A component's internal padding should not be used to imitate the external gap between major page sections.
+- Moving section spacing into page-level styles makes the relationship between page composition and reusable components easier to understand.
+- Global tokens do not require every page to use identical spacing at every transition. Explicit page-specific tokens preserve intended design differences.
+- Fluid spacing is useful where gradual viewport scaling is appropriate, but fixed responsive spacing remains preferable for section boundaries that have defined Figma values.
+- `margin-inline: auto` can preserve horizontal centering while page-level CSS independently controls incoming vertical spacing.
+- The height of a responsive component can legitimately differ across breakpoints while its external section spacing remains consistent.
+- CSS selector-count checks provide a useful way to detect duplicated responsibilities, but they complement rather than replace browser measurements and visual inspection.
+
+### Technical decisions
+
+- Retained a hybrid spacing system: fixed responsive section gaps and fluid homepage featured-section gaps.
+- Kept shared spacing tokens in `styles/global.css`.
+- Kept page-level section spacing in the relevant page stylesheets.
+- Preserved component-level ownership of internal layouts.
+- Kept explicit responsive exceptions where required by the Figma design.
+- Avoided introducing arbitrary offsets to correct layouts that already matched the measured geometry.
+
+### Lessons learned
+
+- Establish clear ownership between global tokens, page layouts and component styles.
+- Reuse shared components without allowing them to dictate unrelated page-level spacing.
+- Validate both section-boundary gaps and component-internal geometry.
+- Use `clamp()` purposefully rather than making every spacing value fluid.
+- Check the rendered layout at desktop, tablet and mobile widths after making shared CSS changes.
+- Keep documentation aligned with actual implementation decisions so future pages can follow the same architecture.
+
+### Outstanding work
+
+- Additional product-detail pages.
+- Shopping cart and checkout functionality.
+- Broader accessibility review and cross-browser testing.
+- Further responsive implementation and verification as additional pages are introduced.
+
 ### Next milestone
 
-Begin implementing the responsive product detail pages, continuing to reuse the established components and maintain consistency with the supplied Figma designs.
+Continue with the next product-detail page, reusing the established product-detail component architecture and responsive spacing system while validating its unique Figma requirements.

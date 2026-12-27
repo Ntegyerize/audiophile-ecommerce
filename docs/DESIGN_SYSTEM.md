@@ -120,3 +120,87 @@ The written design specifications above govern colors, typography and component 
 Figma is the reference for composition, spacing, dimensions, assets and responsive layouts.
 
 Any discrepancies must be documented and resolved explicitly rather than silently introducing new design values.
+
+## 9. Spacing and Section Layout
+
+### Shared page-section spacing
+
+The project uses a responsive spacing system for major section boundaries.
+
+| Token | Desktop | Tablet and mobile |
+|---|---:|---:|
+| `--page-section-gap` | 160px | 120px |
+
+The shared page-section gap is also used to maintain consistent separation between the final major content section and the footer.
+
+The desktop value is defined in `:root`. The tablet and mobile value is applied below 1024px.
+
+### Page-specific section spacing
+
+Page-level spacing tokens are defined in `styles/global.css` and applied by the relevant page stylesheet.
+
+**Homepage**
+
+- `--page-gap-before-category-navigation`
+- `--page-gap-before-best-gear`
+
+**Category pages**
+
+- `--category-gap-before-first-product`
+- `--category-gap-between-products`
+- `--category-gap-before-category-navigation`
+- `--category-gap-before-best-gear`
+
+**Product-detail pages**
+
+- `--product-gap-before-features`
+- `--product-gap-before-gallery`
+- `--product-gap-before-recommendations`
+- `--product-gap-before-category-navigation`
+- `--product-gap-before-best-gear`
+
+These page-specific section gaps use 160px at desktop widths and 120px below 1024px.
+
+**Category-page mobile exception**
+
+The first product section uses a 64px incoming gap below 600px, preserving the intended mobile composition.
+
+### Homepage fluid spacing
+
+The homepage featured-product sections use fluid spacing where gradual viewport-based scaling is appropriate.
+
+The following tokens use `clamp()`:
+
+- `--home-gap-before-zx9`
+- `--home-gap-between-featured-products`
+- `--home-gap-before-yx1`
+
+Their minimum, preferred and maximum values are defined in `styles/global.css`, with responsive overrides for narrower viewports.
+
+These fluid gaps are specific to the homepage featured-product composition. They do not replace the fixed responsive spacing system used for major page-section boundaries.
+
+### Spacing ownership and implementation
+
+The project follows a separation between spacing values and spacing application:
+
+1. `styles/global.css` defines shared and page-specific spacing tokens.
+2. Page stylesheets apply incoming section margins and control the spacing between page sections.
+3. Component stylesheets control internal component layout, dimensions and content spacing.
+4. Shared components must not introduce extra top or bottom padding that duplicates page-level section spacing.
+5. The final section-to-footer separation is controlled at page level using `--page-section-gap`.
+
+Page-level spacing is maintained in:
+
+- `styles/pages/home.css`
+- `styles/pages/category.css`
+- `styles/pages/product-detail.css`
+
+### Spacing principles
+
+- Use fixed responsive spacing where the Figma design establishes consistent section boundaries.
+- Use fluid spacing where the composition benefits from gradual viewport-based scaling.
+- Preserve explicit responsive exceptions where required by the design.
+- Avoid arbitrary margins or padding that duplicate existing spacing tokens.
+- Validate actual section boundaries at the reference viewports rather than measuring only the position of internal text or images.
+
+The spacing system uses a hybrid approach: fixed responsive page-section spacing combined with fluid spacing for selected homepage featured sections.

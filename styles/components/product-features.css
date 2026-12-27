@@ -1,0 +1,231 @@
+
+/* =========================================
+   PRODUCT FEATURES — DESKTOP
+========================================= */
+
+.product-features {
+  display: grid;
+  grid-template-columns: minmax(0, 1.814fr) minmax(0, 1fr);
+  column-gap: clamp(48px, 8.6806vw, 125px);
+
+  width: min(1110px, calc(100% - 48px));
+
+}
+
+/* Features content */
+
+.product-features__details {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+
+  width: 100%;
+  min-height: 318px;
+}
+
+/* Shared headings */
+
+.product-features__title {
+  margin: 0;
+
+  color: var(--color-dark);
+
+  font-family: var(--font-primary);
+  font-size: 32px;
+  font-weight: var(--font-bold);
+  line-height: 36px;
+  letter-spacing: 1.14px;
+
+  text-transform: uppercase;
+}
+
+.product-features__details .product-features__title {
+  width: min(445px, 100%);
+}
+
+/* Feature description */
+
+.product-features__description {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+
+  width: 100%;
+  min-height: 250px;
+}
+
+.product-features__description p {
+  margin: 0;
+
+  color: rgb(0 0 0 / 50%);
+
+  font-family: var(--font-primary);
+  font-size: 15px;
+  font-weight: var(--font-medium);
+  line-height: 25px;
+  letter-spacing: 0;
+}
+
+/* In the Box */
+
+.product-features__box {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+
+  width: min(350px, 100%);
+  align-self: start;
+}
+
+.product-features__box .product-features__title {
+  width: 100%;
+}
+
+/* Included items */
+
+.product-features__list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  width: 199px;
+  margin: 0;
+  padding: 0;
+
+  list-style: none;
+}
+
+.product-features__list li {
+  display: grid;
+  grid-template-columns: 15px minmax(0, 1fr);
+  column-gap: 24px;
+  align-items: start;
+
+  width: 199px;
+  height: 25px;
+}
+
+.product-features__quantity {
+  color: var(--color-primary);
+
+  font-family: var(--font-primary);
+  font-size: 15px;
+  font-weight: var(--font-bold);
+  line-height: 25px;
+}
+
+.product-features__item {
+  color: rgb(0 0 0 / 50%);
+
+  font-family: var(--font-primary);
+  font-size: 15px;
+  font-weight: var(--font-medium);
+  line-height: 25px;
+  white-space: nowrap;
+}
+
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (width >= 600px) and (width < 1024px) {
+
+  .product-features {
+    display: flex;
+    flex-direction: column;
+    gap: 120px;
+
+    width: calc(100% - 78.5px);
+
+  }
+
+  .product-features__details {
+    width: 100%;
+  }
+
+  .product-features__box {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 199px;
+    column-gap: 11px;
+    align-items: start;
+
+    width: min(549px, 100%);
+  }
+
+  .product-features__box .product-features__title {
+    width: 100%;
+  }
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (width < 600px) {
+
+  .product-features {
+    display: flex;
+    flex-direction: column;
+    gap: 88px;
+
+    width: calc(100% - clamp(48px, calc(13.333vw - 2px), 78px));
+
+  }
+
+  .product-features__details {
+    gap: 24px;
+    min-height: 0;
+  }
+
+  .product-features__title {
+    width: 100%;
+
+    font-size: 24px;
+    line-height: 36px;
+    letter-spacing: 0.86px;
+  }
+
+  .product-features__details .product-features__title {
+    width: 100%;
+  }
+
+  .product-features__description {
+    min-height: 0;
+  }
+
+  .product-features__box {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+
+    width: 100%;
+  }
+
+  .product-features__box .product-features__title {
+    width: 100%;
+  }
+}
+
+/* =========================================
+   PRODUCT FEATURES — FLUID DESKTOP TRANSITION
+   1024px → 1158px
+========================================= */
+
+@media (width >= 1024px) and (width < 1158px) {
+
+  .product-features {
+    width: min(
+      1110px,
+      calc(
+        100% - clamp(
+          48px,
+          calc(307.2537px - 22.388060vw),
+          78px
+        )
+      )
+    );
+
+  }
+}

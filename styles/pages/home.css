@@ -406,3 +406,59 @@
     height: var(--home-top-fluid-height);
   }
 }
+
+/* =========================================
+   HOMEPAGE — VERTICAL SECTION RHYTHM
+========================================= */
+
+.home-page__sections {
+  display: flex;
+  flex-direction: column;
+}
+
+
+/* Category Navigation */
+
+.home-page__sections > .category-navigation {
+  margin-block-start:
+    var(--page-gap-before-category-navigation);
+
+  /* Spacing now belongs to the page layout. */
+  padding-block-start: 0;
+}
+
+
+/* Featured ZX9 */
+
+.home-page__sections > .home-featured--zx9 {
+  margin-block-start:
+    var(--home-gap-before-zx9);
+
+  padding-block-start: 0;
+}
+
+
+/* Featured ZX7 */
+
+.home-page__sections > .home-zx7 {
+  margin-block-start:
+    var(--home-gap-between-featured-products);
+
+  padding-block-start: 0;
+}
+
+
+/* Featured YX1 */
+
+.home-page__sections > .home-yx1 {
+  margin-block-start:
+    var(--home-gap-before-yx1);
+
+  padding-block-start: 0;
+}
+
+.home-page__sections > .best-gear {
+  margin-block-start: var(--page-gap-before-best-gear);
+  margin-block-end: var(--page-section-gap);
+  padding-block-start: 0;
+}

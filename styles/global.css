@@ -9,6 +9,144 @@
   --font-regular: 400;
   --font-medium: 500;
   --font-bold: 700;
+
+  --page-section-gap: 160px;
+}
+
+
+/* =========================================
+   GLOBAL PAGE SECTION SPACING TOKENS
+========================================= */
+
+:root {
+
+  /* Homepage */
+
+  --page-gap-before-category-navigation: 160px;
+  --page-gap-before-best-gear: 160px;
+
+  --home-gap-before-zx9:
+    clamp(94px, calc(16.286px + 10.119vw), 162px);
+
+  --home-gap-between-featured-products:
+    clamp(32px, calc(13.714px + 2.9762vw), 48px);
+
+  --home-gap-before-yx1:
+    clamp(38px, calc(13.714px + 2.381vw), 48px);
+
+
+  /* Category pages */
+
+  --category-gap-before-first-product: 160px;
+  --category-gap-between-products: 160px;
+  --category-gap-before-category-navigation: 160px;
+  --category-gap-before-best-gear: 160px;
+
+
+  /* Product-detail pages */
+
+  --product-gap-before-features: 160px;
+  --product-gap-before-gallery: 160px;
+  --product-gap-before-recommendations: 160px;
+  --product-gap-before-category-navigation: 160px;
+  --product-gap-before-best-gear: 160px;
+
+}
+
+
+/* =========================================
+   TABLET SPACING
+========================================= */
+
+@media (width < 1024px) {
+
+  :root {
+
+    /* Shared page sections */
+
+    --page-section-gap: 120px;
+
+
+    /* Homepage */
+
+    --page-gap-before-category-navigation: 120px;
+    --page-gap-before-best-gear: 120px;
+
+    --home-gap-between-featured-products:
+      clamp(24px, calc(16.367px + 2.0356vw), 32px);
+
+    --home-gap-before-yx1:
+      clamp(24px, calc(16.367px + 2.0356vw), 32px);
+
+
+    /* Category pages */
+
+    --category-gap-before-first-product: 120px;
+    --category-gap-between-products: 120px;
+    --category-gap-before-category-navigation: 120px;
+    --category-gap-before-best-gear: 120px;
+
+
+    /* Product-detail pages */
+
+    --product-gap-before-features: 120px;
+    --product-gap-before-gallery: 120px;
+    --product-gap-before-recommendations: 120px;
+    --product-gap-before-category-navigation: 120px;
+    --product-gap-before-best-gear: 120px;
+
+  }
+
+}
+
+
+/* =========================================
+   SMALL TABLET / MOBILE HERO SPACING
+========================================= */
+
+@media (width < 768px) {
+
+  :root {
+
+    --home-gap-before-zx9:
+      clamp(52px, calc(11.924px + 10.687vw), 94px);
+
+  }
+
+}
+
+
+/* =========================================
+   MOBILE SPACING
+========================================= */
+
+@media (width < 600px) {
+
+  :root {
+
+    /* Category pages */
+
+    --category-gap-before-first-product: 64px;
+
+  }
+
+}
+
+
+/* =========================================
+   YX1 MOBILE SPACING
+   Preserve existing 664.5px breakpoint
+========================================= */
+
+@media (max-width: 664.5px) {
+
+  :root {
+
+    --home-gap-before-yx1:
+      clamp(24px, calc(16.367px + 2.0356vw), 30px);
+
+  }
+
 }
 
 * {
@@ -19,10 +157,4 @@ body {
   margin: 0;
   font-family: var(--font-primary);
   background-color: #FAFAFA;
-}
-
-/* Prevent background scrolling when mobile navigation is open */
-html.menu-open,
-body.menu-open {
-  overflow: hidden;
 }

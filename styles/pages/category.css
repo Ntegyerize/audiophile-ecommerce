@@ -1,0 +1,43 @@
+/* =========================================
+   CATEGORY PAGES — VERTICAL SECTION RHYTHM
+========================================= */
+
+.category-page-main {
+  display: flex;
+  flex-direction: column;
+}
+
+
+/* First product and subsequent products */
+
+.category-page-main > .category-product {
+  margin-block-start:
+    var(--category-gap-between-products);
+}
+
+.category-page-main > .category-product--first {
+  margin-block-start:
+    var(--category-gap-before-first-product);
+}
+
+
+/* Shared Category Navigation */
+
+.category-page-main > .category-navigation {
+  margin-block-start:
+    var(--category-gap-before-category-navigation);
+
+  padding-block-start: 0;
+}
+
+
+/* Shared Best Audio Gear */
+
+.category-page-main > .best-gear {
+  margin-block-start:
+    var(--category-gap-before-best-gear);
+
+  margin-block-end: var(--page-section-gap);
+
+  padding-block-start: 0;
+}
