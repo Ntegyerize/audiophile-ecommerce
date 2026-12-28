@@ -6,7 +6,7 @@ A responsive e-commerce website for an audio equipment brand, built as a Fronten
 
 The goal of this project is to recreate the Audiophile e-commerce experience using the supplied Figma designs and design system.
 
-The project focuses on responsive frontend development, reusable UI components, accessibility, visual accuracy, semantic HTML and interactive shopping functionality.
+The project focuses on responsive frontend development, reusable UI components, accessibility, visual accuracy, semantic HTML, maintainable CSS architecture and interactive interface elements.
 
 ## Technologies
 
@@ -28,9 +28,11 @@ The design system governs:
 
 Figma is the source of truth for layout, composition, spacing, dimensions and asset placement.
 
+See [docs/DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md) for the implemented visual specification and design conventions.
+
 ## Current Development Status
 
-**In development — Responsive homepage and all three category pages (Headphones, Speakers and Earphones) have been implemented and visually verified.**
+**In development — Responsive homepage, all three product category pages and the first product-detail page (XX99 Mark II Headphones) have been implemented and visually verified.**
 
 ### Completed milestones
 
@@ -45,47 +47,89 @@ Figma is the source of truth for layout, composition, spacing, dimensions and as
 - Best Audio Gear section with responsive imagery and text composition.
 - Responsive footer with desktop, tablet and mobile layouts.
 - Accessible responsive desktop and mobile navigation, including native dialog behaviour, keyboard interaction and focus management.
-- Completed Headphones category page, including:
-  - Responsive category-page banner.
-  - XX99 Mark II, XX99 Mark I and XX59 product sections.
-  - Alternating desktop product layouts.
-  - Product-specific image sizing and responsive content layouts.
-  - Shared category navigation.
-  - Shared Best Audio Gear section.
-  - Shared responsive footer.
-- Completed Speakers category page, including:
-  - Responsive category-page banner.
-  - ZX9 and ZX7 product sections.
-  - Alternating desktop product layouts.
-  - Product-specific image sizing and responsive content layouts.
-  - Shared category navigation.
-  - Shared Best Audio Gear section.
-  - Shared responsive footer.
-- Completed Earphones category page, including:
-  - Responsive category-page banner.
-  - YX1 Wireless Earphones product section.
-  - Responsive product image positioning and sizing.
-  - Shared category navigation.
-  - Shared Best Audio Gear section.
-  - Shared responsive footer.
-- Reused shared components across the homepage, Headphones, Speakers and Earphones pages instead of maintaining separate copies.
+
+**Homepage and shared components**
+
+- Responsive homepage composition.
+- Reusable category navigation cards.
+- Shared featured-product components.
+- Shared Best Audio Gear section.
+- Shared responsive footer.
+
+**Headphones category page**
+
+- Responsive category-page banner.
+- XX99 Mark II, XX99 Mark I and XX59 product sections.
+- Alternating desktop product layouts.
+- Product-specific image sizing and responsive content layouts.
+- Shared category navigation.
+- Shared Best Audio Gear section.
+- Shared responsive footer.
+
+**Speakers category page**
+
+- Responsive category-page banner.
+- ZX9 and ZX7 product sections.
+- Alternating desktop product layouts.
+- Product-specific image sizing and responsive content layouts.
+- Shared category navigation.
+- Shared Best Audio Gear section.
+- Shared responsive footer.
+
+**Earphones category page**
+
+- Responsive category-page banner.
+- YX1 Wireless Earphones product section.
+- Responsive product image positioning and sizing.
+- Shared category navigation.
+- Shared Best Audio Gear section.
+- Shared responsive footer.
+
+**XX99 Mark II product-detail page**
+
+- Product overview, pricing and purchase controls.
+- Responsive quantity selector and Add to Cart interface.
+- Product features and included box contents.
+- Three-image responsive product gallery.
+- Related-product recommendation cards.
+- Responsive category navigation.
+- Shared Best Audio Gear section and footer.
+- Dedicated component stylesheets and page-level layout stylesheet.
+
+**Project-wide spacing refinement**
+
+- Centralized shared and page-specific spacing tokens in `styles/global.css`.
+- Established consistent desktop and tablet/mobile section spacing.
+- Introduced fluid spacing for selected homepage featured sections.
+- Separated page-level section spacing from component-internal spacing.
+- Preserved design-specific responsive exceptions.
+- Updated the homepage, category pages and product-detail page to use the shared spacing architecture.
+
+**Testing and verification**
+
 - Measurement-driven responsive testing against supplied Figma references at 375px, 768px and 1440px.
 - Intermediate viewport debugging and fractional viewport-width testing.
+- Product-detail verification at 1100px and 650px.
+- Browser geometry inspection using `getBoundingClientRect()`.
+- Computed-style inspection and visual regression checks.
 - Keyboard focus indicators and navigation interaction states.
 
 ### Still in progress
 
-- Product detail pages.
-- Shopping cart and checkout functionality.
+- Additional product-detail pages.
+- Shopping cart functionality and checkout flow.
 - Broader accessibility review and cross-browser testing.
+- Further responsive implementation and verification as additional pages are introduced.
 
 ## Architecture and Development Approach
 
-The project uses a modular stylesheet structure:
+The project uses a modular stylesheet structure that separates global design tokens, reusable components and page-specific composition.
 
-- `global.css` — global styles, reset and design tokens.
+### Stylesheet organization
+
+- `styles/global.css` — global styles, reset, typography variables and shared spacing tokens.
 - `styles/components/` — reusable interface components and component-level styles.
-- `styles/pages/` — page-specific composition and layout.
+- `styles/pages/` — page-specific composition, layout and section spacing.
 
 ### Reusable components
 
@@ -97,10 +141,40 @@ Examples include:
 - Buttons.
 - Category navigation cards.
 - Featured product sections.
+- Product-detail components.
 - Best Audio Gear section.
 - Footer.
 
 Product variations use modifier classes where their layouts or image dimensions differ, rather than duplicating entire component stylesheets.
+
+### Page-level spacing architecture
+
+The project uses a hybrid responsive spacing system.
+
+**Fixed responsive spacing**
+
+Major page-section boundaries use:
+
+| Viewport range | Standard section gap |
+|---|---:|
+| Desktop: 1024px and above | 160px |
+| Tablet and mobile: below 1024px | 120px |
+
+The category-page first product section has a specific 64px mobile spacing exception below 600px.
+
+**Fluid spacing**
+
+Selected homepage featured-product sections use CSS `clamp()` values to interpolate spacing according to viewport width.
+
+This preserves the intended design composition without forcing every section gap to scale fluidly.
+
+**Spacing ownership**
+
+- Global spacing values are defined in `styles/global.css`.
+- Page stylesheets control spacing between major sections.
+- Component stylesheets control internal component layout and dimensions.
+
+This separation prevents shared components from introducing unintended page-level spacing.
 
 ### Responsive implementation
 
@@ -126,10 +200,10 @@ The development workflow is measurement-driven:
 
 The supplied design system remains authoritative for colors, typography and component states.
 
-### Documentation
+## Documentation
 
-- `docs/PROJECT_LOG.md` — development milestones, technical decisions, measurements, debugging discoveries and lessons learned.
-- `docs/DESIGN_SYSTEM.md` — visual specification, colors, typography, buttons, form elements and implementation rules.
+- [docs/PROJECT_LOG.md](docs/PROJECT_LOG.md) — development milestones, technical decisions, measurements, debugging discoveries and lessons learned.
+- [docs/DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md) — visual specification, colors, typography, buttons, form elements, implementation rules and spacing architecture.
 
 ## Project Structure
 
@@ -138,37 +212,10 @@ Audiophile-Project/
 │
 ├── assets/
 │   ├── figma-source/
-│   ├── audiophile-logo.svg
-│   ├── icon-cart.svg
-│   ├── icon-hamburger.svg
-│   ├── icon-facebook.svg
-│   ├── icon-twitter.svg
-│   ├── icon-instagram.svg
-│   │
-│   ├── hero-desktop.png
-│   ├── hero-tablet-mobile.png
-│   ├── hero-mask-desktop.svg
-│   ├── hero-mask-tablet.svg
-│   ├── hero-mask-mobile.svg
-│   │
-│   ├── zx7-background-desktop.svg
-│   ├── zx7-background-tablet.svg
-│   ├── zx7-background-mobile.svg
-│   │
-│   ├── yx1-image-desktop.svg
-│   ├── yx1-image-tablet.svg
-│   ├── yx1-image-mobile.svg
-│   ├── yx1-earphone.svg
-│   │
-│   ├── best-gear-image-desktop.svg
-│   ├── best-gear-image-tablet.svg
-│   ├── best-gear-image-mobile.svg
-│   │
-│   ├── xx99-mark-two-headphones.svg
-│   ├── xx99-mark-one-headphones.svg
-│   ├── xx59-headphones.svg
-│   ├── zx9-speaker.svg
-│   └── zx7-speaker.svg
+│   ├── images/
+│   │   ├── responsive product gallery images
+│   │   └── product recommendation images
+│   └── shared SVG, icon and product artwork assets
 │
 ├── docs/
 │   ├── DESIGN_SYSTEM.md
@@ -188,27 +235,31 @@ Audiophile-Project/
 │   │   ├── featured-zx7.css
 │   │   ├── featured-yx1.css
 │   │   ├── featured-best-gear.css
+│   │   ├── product-detail.css
+│   │   ├── product-features.css
+│   │   ├── product-purchase.css
 │   │   └── footer.css
 │   │
 │   ├── pages/
-│   │   └── home.css
+│   │   ├── home.css
+│   │   ├── category.css
+│   │   └── product-detail.css
 │   │
 │   └── global.css
 │
-├── headphones.html
 ├── index.html
+├── headphones.html
 ├── speakers.html
 ├── earphones.html
+├── product-xx99-mark-two-headphones.html
+│
 └── README.md
 ```
 
 ## Running Locally
 
 Clone the repository and open `index.html` in a browser, or use the VS Code Live Server extension.
-## Documentation
 
-Development decisions, measurements and lessons learned are recorded in [`docs/PROJECT_LOG.md`](docs/PROJECT_LOG.md).
-
-The visual specification is maintained in [`docs/DESIGN_SYSTEM.md`](docs/DESIGN_SYSTEM.md).
 ## Author
+
 Developed as a frontend development portfolio project.
